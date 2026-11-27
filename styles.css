@@ -24,6 +24,8 @@ nav a:hover { text-decoration:underline; }
 .button { display:inline-flex; min-height:44px; align-items:center; padding:.45rem .9rem; background:var(--pine); color:#fff; font:inherit; font-weight:700; border:1px solid var(--pine); border-radius:.55rem; text-decoration:none; cursor:pointer; }
 .secondary { color:var(--pine); background:#fff; border-color:var(--line); }
 .band { padding-block:clamp(2rem, 5.5vw, 3.8rem); }
+.guide-heading { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; margin-bottom:.65rem; }
+.guide-heading h2 { margin:0; }
 .tint { background:var(--mint); }
 .card, .flow li, .flow > div, details { background:white; border:1px solid var(--line); border-radius:.8rem; padding:.95rem 1rem; min-width:0; overflow-wrap:anywhere; }
 .flow { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.85rem; padding:0; margin:1rem 0 0; list-style:none; }
