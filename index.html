@@ -35,20 +35,24 @@
         <li>打开微信，搜索小程序「<span data-program></span>」，按页面提示注册。</li>
         <li>找到「<span data-product></span>」推广任务，核对规则后添加自己的媒体账号，例如抖音、快手或 B 站。</li>
         <li>分别提交两次推广申请，一次选择「官网下载页链接」，另一次选择「Windows 安装包链接」。</li>
-        <li>两条申请审核通过后，复制完整链接。「官网下载页链接」用于 macOS 下载入口，「Windows 安装包链接」用于 Windows 下载入口。</li>
+        <li>两条申请审核通过后，复制完整链接。将「官网下载页链接」作为 macOS 专属下载链接，将「Windows 安装包链接」作为 Windows 专属下载链接。</li>
       </ol>
       <p data-invite-panel hidden>团队邀请码 <code id="team-code"></code> <button class="button secondary" data-copy type="button">复制邀请码</button> <span role="status" data-copy-status></span></p>
       <img data-mini-code alt="推广任务小程序码" width="160" height="160" loading="lazy" hidden>
     </div></div></section>
     <section id="benefit" class="band tint"><div class="wrap"><h2>新人福利</h2>
       <p>下载适合自己电脑的版本，登录后按官方活动要求完成任务，再在桌面端的「订阅和用量」查看权益。资格、权益与首购影响以官方校验为准。</p>
-      <div class="actions" data-downloads hidden>
+      <div class="actions" id="desktop-downloads" data-downloads hidden>
         <a class="button" data-download="windows" target="_blank" rel="noopener sponsored" hidden>下载 Windows 版</a>
         <a class="button" data-download="mac" target="_blank" rel="noopener sponsored" hidden>前往 macOS 下载入口</a>
       </div>
       <p><a data-benefit>查看官方活动条件</a></p>
     </div></section>
-    <section id="guide" class="band"><div class="wrap"><h2>操作步骤</h2>
+    <section id="guide" class="band"><div class="wrap">
+      <div class="guide-heading">
+        <h2>操作步骤</h2>
+        <a class="button" href="#desktop-downloads" data-guide-download hidden>下载电脑版<span data-product>千问办公</span></a>
+      </div>
       <ol class="flow"><li><a href="#join">注册并申请任务</a></li><li><a href="#benefit">下载、安装和试用</a></li><li>核对网页里的专属链接</li><li>在允许的平台分享网页</li></ol>
     </div></section>
     <section class="band tint" id="faq"><div class="wrap"><h2>常见问题</h2>
