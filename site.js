@@ -27,7 +27,10 @@ fill('[data-product]', config.productName);
 fill('[data-program]', config.programName);
 const windowsReady = setLink(find('[data-download="windows"]'), config.windowsUrl);
 const macReady = setLink(find('[data-download="mac"]'), config.macUrl);
-find('[data-downloads]').hidden = !windowsReady && !macReady;
+const downloadsReady = windowsReady || macReady;
+find('[data-downloads]').hidden = !downloadsReady;
+const guideDownload = find('[data-guide-download]');
+if (guideDownload) guideDownload.hidden = !downloadsReady;
 const benefit = find('[data-benefit]');
 benefit.hidden = !setLink(benefit, config.benefitUrl);
 
