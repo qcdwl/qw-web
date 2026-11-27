@@ -1,0 +1,18 @@
+// 修改推广网站只需填写这一份配置。请保留专属链接的所有原始参数。
+window.projectSite = {
+  siteName: '我的办公推广站',
+  productName: '千问办公',
+  programName: '盘易推',
+  inviteCode: '',
+  windowsUrl: '',
+  macUrl: '',
+  miniProgramImage: '',
+  benefitUrl: 'https://docs.qwenwork.cn/activity/desktop-activation-benefit',
+  // 确认属于自己任务的规则后再填写日期、来源和奖励。默认不展示金额。
+  campaign: {
+    period: '',
+    sourceUrl: '',
+    tiers: [],
+    summary: '',
+  },
+};
