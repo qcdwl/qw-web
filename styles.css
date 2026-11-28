@@ -20,6 +20,19 @@ nav a:hover { text-decoration:underline; }
 .hero { background:var(--mint); }
 .hero-grid { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); align-items:center; gap:2rem; padding-block:clamp(2rem, 7vw, 5rem); }
 .hero p { max-width:34rem; }
+.hero-kicker, .hero-offer { color:var(--pine); font-weight:700; }
+.hero-kicker { font-size:.9rem; }
+.hero-question { font-weight:700; }
+.hero-tags { display:flex; flex-wrap:wrap; gap:.45rem; list-style:none; margin:.8rem 0 0; padding:0; }
+.hero-tags li { border:1px solid var(--line); background:var(--page); color:var(--pine); border-radius:.4rem; padding:.22rem .55rem; font-size:.8rem; }
+.hero-reward-amount { display:block; color:var(--pine); font-size:clamp(1.75rem, 4vw, 3.25rem); line-height:1.15; }
+.hero-reward-tiers { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem; margin:.8rem 0; }
+.hero-reward-tiers > div { background:var(--mint); border-radius:.45rem; padding:.45rem .3rem; text-align:center; }
+.hero-reward-tiers dt { font-size:.78rem; line-height:1.35; }
+.hero-reward-tiers dd { margin:0; color:var(--pine); font-weight:750; }
+.hero-reward-terms { color:var(--muted); font-size:.86rem; }
+.hero-followup { padding-top:clamp(1.7rem, 4vw, 3rem); }
+.hero-followup p { max-width:58rem; }
 .actions { margin-block:.8rem; }
 .button { display:inline-flex; min-height:44px; align-items:center; padding:.45rem .9rem; background:var(--pine); color:#fff; font:inherit; font-weight:700; border:1px solid var(--pine); border-radius:.55rem; text-decoration:none; cursor:pointer; }
 .secondary { color:var(--pine); background:#fff; border-color:var(--line); }
@@ -36,4 +49,5 @@ details p { margin:.45rem 0 0; }
 summary { cursor:pointer; font-weight:650; }
 footer { padding:1.5rem 0; border-top:1px solid var(--line); color:var(--muted); }
 @media(max-width:767px) { .hero-grid { grid-template-columns:1fr; gap:1rem; } .flow { grid-template-columns:repeat(2,minmax(0,1fr)); } nav { gap:0 .7rem; } }
+@media (max-width:460px), (768px <= width <= 920px) { .hero-reward-tiers { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:350px) { .flow { grid-template-columns:1fr; } }
