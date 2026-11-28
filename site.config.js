@@ -2,11 +2,11 @@
 window.projectSite = {
   siteName: '我的办公推广站',
   productName: '千问办公',
-  programName: '盘易推',
+  programName: '任推邦',
   inviteCode: '',
   teamWechat: 'mechodd', // 项目团长微信，显示在页脚。
-  windowsUrl: '', // 盘易推的「Windows 安装包链接」
-  macUrl: '', // 盘易推的「官网下载页链接」，用于 macOS 入口
+  windowsUrl: '', // 任推邦的「Windows 安装包链接」
+  macUrl: '', // 任推邦的「官网横幅链接」，用于 macOS 入口
   miniProgramImage: '',
   benefitUrl: 'https://docs.qwenwork.cn/activity/desktop-activation-benefit',
   // 确认属于自己任务的规则后再填写日期、来源和奖励。默认不展示金额。
