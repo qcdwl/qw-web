@@ -4,6 +4,7 @@ window.projectSite = {
   productName: '千问办公',
   programName: '盘易推',
   inviteCode: '',
+  teamWechat: 'mechodd', // 项目团长微信，显示在页脚。
   windowsUrl: '', // 盘易推的「Windows 安装包链接」
   macUrl: '', // 盘易推的「官网下载页链接」，用于 macOS 入口
   miniProgramImage: '',
