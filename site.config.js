@@ -12,6 +12,7 @@ window.projectSite = {
   // 确认属于自己任务的规则后再填写日期、来源和奖励。默认不展示金额。
   campaign: {
     period: '',
+    highestReward: '', // 可选，填写当前政策的最高奖励及单位。
     sourceUrl: '',
     tiers: [],
     summary: '',
