@@ -1,0 +1,76 @@
+---
+import { getTemplateRepository, templateRepository } from '../config/template';
+import { site } from '../config/site';
+import CopyTarget from './CopyTarget.astro';
+const repository = getTemplateRepository(templateRepository);
+---
+<div id="template-generator" class="prompt-generator" data-project-generator data-repository={repository ?? ''}>
+  {!repository && <p class="guide-callout" id="template-access">现在无法生成建站指令。可先在第三步准备好自己的邀请码。</p>}
+  <p class="rule-meta">「Windows 安装包链接」填入 Windows 专属下载链接一栏，「官网横幅链接」填入 macOS 专属下载链接一栏。<a href="#apply-task">查看两次推广申请怎么做</a></p>
+  <p class="rule-meta">如果你的推广链接还在审核中，也可以先把网站做好，审核通过后再添加自己的推广链接。</p>
+  <fieldset class="generator-fields" disabled={!repository}>
+    <legend class="sr-only">制作你的推广网站</legend>
+    <label for="project-name">网站名称（必填）</label>
+    <input id="project-name" data-input="name" required maxlength="80" autocomplete="off" placeholder="例如：我的办公推广站" />
+    <label for="project-invite">自己的任推邦邀请码（必填）</label>
+    <input id="project-invite" data-input="invite" required inputmode="numeric" autocomplete="off" placeholder="填你自己的邀请码" />
+    <label for="project-windows">Windows 专属下载链接（选填）</label>
+    <input id="project-windows" data-input="windows" type="url" autocomplete="off" placeholder="暂未审核通过，可以先不填。" />
+    <label for="project-mac">macOS 专属下载链接（选填）</label>
+    <input id="project-mac" data-input="mac" type="url" autocomplete="off" placeholder="暂未审核通过，可以先不填。" />
+  </fieldset>
+  {repository && <>
+    <div class="generator-actions">
+      <button type="button" class="download-button" data-generate-prompt aria-controls="project-prompt-result">生成提示词</button>
+      <p class="rule-meta" data-generator-status role="status">填写链接时，请从任推邦任务里完整复制以 https:// 开头的地址。</p>
+    </div>
+    <div id="project-prompt-result" class="generator-result" hidden>
+      <label for="generated-project-prompt">提示词结果</label>
+      <textarea id="generated-project-prompt" rows="9" readonly tabindex="-1"></textarea>
+      <CopyTarget target="generated-project-prompt" label="复制建站提示词" disabled />
+    </div>
+  </>}
+  <p><strong>操作顺序</strong>　生成并复制提示词 → 打开千问办公电脑版 → 新建任务 → 粘贴发送。</p>
+  <p class="rule-meta">填写的信息只在当前浏览器页面处理。有问题可联系团长，微信 <strong>{site.teamWechat}</strong>。</p>
+</div>
+<script>
+  import { createProjectPrompt, missingProjectInputs } from '../lib/project-prompt';
+  const generator = document.querySelector<HTMLElement>('[data-project-generator]');
+  const repository = generator?.dataset.repository;
+  if (generator && repository) {
+    const output = generator.querySelector<HTMLTextAreaElement>('textarea');
+    const result = generator.querySelector<HTMLElement>('#project-prompt-result');
+    const copyButton = generator.querySelector<HTMLButtonElement>('button[data-copy-target]');
+    const generateButton = generator.querySelector<HTMLButtonElement>('[data-generate-prompt]');
+    const status = generator.querySelector<HTMLElement>('[data-generator-status]');
+    const copyStatus = generator.querySelector('.copy-status');
+    const readInput = (name: string) => generator.querySelector<HTMLInputElement>(`[data-input="${name}"]`)?.value.trim() ?? '';
+    const readForm = () => ({ name: readInput('name'), invite: readInput('invite'), windows: readInput('windows'), mac: readInput('mac') });
+
+    if (output && result && copyButton && generateButton && status) {
+      const initialStatus = status.textContent;
+      generateButton.addEventListener('click', () => {
+        const input = readForm();
+        const prompt = createProjectPrompt(repository, input);
+        if (!prompt) {
+          status.textContent = `请检查：${missingProjectInputs(input).join('、')}。`;
+          return;
+        }
+        output.value = prompt;
+        result.hidden = false;
+        copyButton.disabled = false;
+        if (copyStatus) copyStatus.textContent = '';
+        status.textContent = '提示词已生成，可以复制到千问办公。';
+        output.focus();
+      });
+      generator.addEventListener('input', () => {
+        const hadResult = !result.hidden;
+        output.value = '';
+        result.hidden = true;
+        copyButton.disabled = true;
+        if (copyStatus) copyStatus.textContent = '';
+        status.textContent = hadResult ? '填写内容已更改，请重新生成提示词。' : initialStatus;
+      });
+    }
+  }
+</script>

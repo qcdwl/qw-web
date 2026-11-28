@@ -1,0 +1,26 @@
+---
+import Site from '../../layouts/Site.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles, sections } from '../../lib/content';
+import type { Section } from '../../lib/content';
+
+export function getStaticPaths() {
+  return (Object.keys(sections) as Section[]).map((section) => ({ params: { section }, props: { section } }));
+}
+const { section } = Astro.props;
+const { title, description } = sections[section];
+const path = `/${section}/`;
+const entries = (await getArticles()).filter((entry) => entry.data.type === section);
+---
+<Site {title} {description} {path} crumbs={[{ label: title, href: path }]}>
+  <section class="page-intro wrap"><h1>{title}</h1><p>{description}</p></section>
+  <section class="wrap listing" aria-labelledby="entries">
+    <h2 class="sr-only" id="entries">文章列表</h2>
+    <div class="card-grid">{entries.map((entry) => <ArticleCard entry={entry} />)}</div>
+    {section === 'toolkit' && <aside class="guide-callout toolkit-next">
+      <h2>准备正式发布？</h2>
+      <p>先核对渠道授权和内容规则，审核通过后使用自己的推广链接。</p>
+      <a class="section-link" href="/promotion/#apply">查看推广申请步骤</a>
+    </aside>}
+  </section>
+</Site>

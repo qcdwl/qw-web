@@ -1,0 +1,133 @@
+---
+import Site from '../layouts/Site.astro';
+import DownloadButtons from '../components/DownloadButtons.astro';
+import DownloadLink from '../components/DownloadLink.astro';
+import GuideScreenshot from '../components/GuideScreenshot.astro';
+import ProjectPromptForm from '../components/ProjectPromptForm.astro';
+import CopyTarget from '../components/CopyTarget.astro';
+import PromptBox from '../components/PromptBox.astro';
+import { enrollment, projectSteps } from '../config/promotion';
+import { tutorialImages } from '../config/tutorial';
+
+const path = '/project-guide/';
+const title = '千问办公拉新项目教程';
+const edits = [
+  { id: 'edit-name', title: '修改网站名称', text: '请在 site.config.js 将 siteName 改成 XXX，沿用原页面布局。' },
+  { id: 'edit-color', title: '修改网站颜色', text: '帮我把网站整体颜色改成蓝色。' },
+  { id: 'edit-layout', title: '修改网站排版', text: '帮我重新优化一下网站的排版，让网站更加简洁、美观。' },
+  { id: 'edit-content', title: '修改网站内容', text: '帮我修改网站中的这部分内容，其他地方保持不变。' },
+  { id: 'edit-mobile', title: '优化手机端', text: '帮我检查网站在手机端的显示效果，优化字体、按钮和页面布局。' },
+  {
+    id: 'edit-promotion-links',
+    title: '添加自己的推广链接',
+    text: [
+      '我的千问办公推广链接已经申请下来了，请帮我更新之前制作的网站。',
+      'Windows专属下载链接：【填写自己的链接】',
+      'macOS专属下载链接：【填写自己的链接】',
+      '在 site.config.js 中将 windowsUrl 和 macUrl 更新为对应的链接，完整保留推广归因参数，其他内容、设计和功能保持不变。修改完成后检查所有下载按钮是否正常，并让我预览网站。',
+    ].join('\n\n'),
+  },
+];
+const publishPrompt = '请检查我的网站，确保所有页面、按钮、邀请码和推广链接准确无误。正式开展推广前，确保对应下载按钮已经配置本人通过审核的专属推广链接，并符合任推邦的渠道报备要求。在当前账号支持且平台允许的情况下，使用 QwenWork Pages 将网站发布到公网，使用免费默认域名，发布完成后将网站访问地址发给我。';
+---
+<Site {title} {path} description="适合新手的千问办公拉新九步教程。从注册任推邦、申请任务、领取官方会员，到制作网站、发布推广内容和回填作品链接。" crumbs={[{label:'项目教程',href:path}]}>
+  <article class="wrap guide-width listing project-guide">
+    <header class="page-intro"><h1>{title}</h1><p>先用手机注册和申请任务，再到电脑上下载安装软件、制作网站。每一步都写了要做什么和完成后去哪。</p></header>
+    <nav aria-label="本页步骤">
+      <ol class="guide-jumps">
+        {projectSteps.map(({id,title},index)=><li><a href={`#${id}`}><span class="step-number" aria-hidden="true">{index + 1}</span>{title}</a></li>)}
+      </ol>
+    </nav>
+
+    <section class="guide-section tutorial-stage" id="register" aria-labelledby="register-title">
+      <span id="prepare" aria-hidden="true"></span>
+      <h2 id="register-title"><span class="stage-label">第一步</span>注册任推邦</h2>
+      <ol class="guide-list">
+        <li>微信搜索小程序「{enrollment.miniProgram}」。</li>
+        <li>注册时填写邀请码 <code id="guide-invite-code">{enrollment.inviteCode || '待填写'}</code>，即可加入我们的推广团队。</li>
+      </ol>
+      <CopyTarget target="guide-invite-code" label="复制邀请码" disabled={!enrollment.inviteCode} />
+      <GuideScreenshot src={tutorialImages.register} caption="任推邦注册页面和团队邀请码填写位置" />
+      <p>注册完成后，用同一个账号继续申请任务。</p>
+      <a class="section-link stage-next" href="#apply-task">下一步：申请推广任务</a>
+    </section>
+
+    <section class="guide-section tutorial-stage" id="apply-task" aria-labelledby="apply-task-title">
+      <h2 id="apply-task-title"><span class="stage-label">第二步</span>申请千问办公推广任务</h2>
+      <ol class="guide-list">
+        <li>在任推邦的任务里找「千问办公」。打开任务详情，先核对任务时间、有效使用条件和允许的推广方式。</li>
+        <li>按任务页提示添加自己的媒体账号，例如抖音、快手或 B 站。</li>
+        <li>分别提交两次推广申请。一次选择「官网横幅链接」，另一次选择「Windows 安装包链接」。回小程序查看各自的审核结果。</li>
+      </ol>
+      <GuideScreenshot src={tutorialImages.apply} caption="千问办公任务详情、申请入口及审核状态" />
+      <p>找不到任务，或页面显示暂停报名时，以小程序当前页面为准，等确认后再继续。</p>
+      <a class="section-link stage-next" href="#get-links">下一步：找到自己的推广信息</a>
+    </section>
+
+    <section class="guide-section tutorial-stage" id="get-links" aria-labelledby="get-links-title">
+      <h2 id="get-links-title"><span class="stage-label">第三步</span>获取自己的邀请码和专属下载链接</h2>
+      <ol class="guide-list">
+        <li>在自己的任推邦账号内查看邀请码。后面做网站时填这个号码。第一步填写的是注册时使用的团队邀请码。</li>
+        <li>两次推广申请审核通过后，分别复制生成的链接。「官网横幅链接」用于 macOS 入口，访客进入官网后选择对应版本。「Windows 安装包链接」用于 Windows 下载入口。</li>
+        <li>在电脑的记事本里把两条链接分开存好，保留问号及后面的所有内容。链接还在审核时，可以先做网站，拿到后再补填。</li>
+      </ol>
+      <GuideScreenshot src={tutorialImages.links} caption="自己的邀请码和通过审核后的 Windows、macOS 下载链接入口" />
+      <a class="section-link stage-next" href="#claim">下一步：下载软件并查看福利</a>
+    </section>
+
+    <section class="guide-section tutorial-stage" id="claim" aria-labelledby="claim-title">
+      <h2 id="claim-title"><span class="stage-label">第四步</span>下载千问办公并领取会员</h2>
+      <ol class="guide-list">
+        <li>在电脑上选择对应系统下载并安装。Windows 下载为 x64 安装包。macOS 在官方合集里选择适配版本。需要帮助时可看<a href="/tutorials/install-checklist/">电脑安装教程</a>。</li>
+        <li>打开桌面端并登录你的千问办公账号，完成一轮有效对话，再按客户端活动提示操作。领取结果以官方校验为准。</li>
+        <li>打开左下角设置里的「订阅和用量」，查看权益有没有到账。赠送会员、积分以及首购优惠影响，请先看<a href="/benefits/">领取条件和到账步骤</a>。</li>
+      </ol>
+      <GuideScreenshot src={tutorialImages.benefit} caption="千问办公桌面端新人活动及订阅和用量入口" />
+      <DownloadButtons label="下载千问办公电脑版" />
+      <a class="section-link stage-next" href="#template-generator">下一步：生成建站提示词</a>
+    </section>
+
+    <section class="guide-section tutorial-stage" id="make" aria-labelledby="make-title">
+      <div class="stage-heading">
+        <h2 id="make-title"><span class="stage-label">第五步</span>让千问办公帮你做网站</h2>
+        <DownloadLink label="下载电脑版千问办公" />
+      </div>
+      <p>填入站名和自己的任推邦邀请码。已拿到的专属下载链接可以一并填入。点击「生成提示词」后，复制到千问办公电脑版的新任务里发送，请它按模板制作你的网页。领到赠送会员后，可以先用会员免费额度做网页、看预览，确认后再发布推广。额度以账号显示为准。</p>
+      <ProjectPromptForm />
+      <a class="section-link stage-next" href="#edit">下一步：预览和修改网站</a>
+    </section>
+
+    <section class="guide-section tutorial-stage" id="edit" aria-labelledby="edit-title">
+      <h2 id="edit-title"><span class="stage-label">第六步</span>修改网站</h2>
+      <p>打开千问办公给你的预览。哪里不好用，就把想怎么改告诉它。比如要换站名，复制第一条，把 XXX 换成自己的站名，再发给千问办公。</p>
+      <div class="guide-pair edit-prompts">
+        {edits.map((entry) => <PromptBox {...entry} scenario="" />)}
+      </div>
+      <a class="section-link stage-next" href="#publish">下一步：发布网站</a>
+    </section>
+
+    <section class="guide-section tutorial-stage publish-stage" id="publish" aria-labelledby="publish-title">
+      <h2 id="publish-title"><span class="stage-label">第七步</span>发布网站</h2>
+      <p>QwenWork Pages 可以把网页发布到网上。能否公开发布、默认域名和额度，以当前账号与平台规则为准。先预览，核对站名、邀请码、已配置的下载链接及活动日期。</p>
+      <PromptBox id="publish-instruction" title="发布网站指令" scenario="" text={publishPrompt} copyLabel="复制发布指令" />
+      <p>把发布指令发给千问办公。发布完成后，用它返回的网址在电脑和手机上分别打开，检查网页和下载按钮。以后更新内容时，先预览改动，再发布新版本。</p>
+      <p class="rule-meta"><a href="https://docs.qwenwork.cn/getting-started/basic-workflow">千问办公官方网页发布说明</a></p>
+      <a class="section-link stage-next" href="#start-promotion">下一步：开始推广</a>
+    </section>
+
+    <section class="guide-section tutorial-stage" id="start-promotion" aria-labelledby="start-promotion-title">
+      <h2 id="start-promotion-title"><span class="stage-label">第八步</span>开始推广</h2>
+      <p>先看任推邦当前任务及准备使用的平台规则。确认允许后，通过该平台分享自己的网站地址，把有需要的人引导到网页查看项目说明和下载入口。</p>
+      <a class="section-link stage-next" href="#submit-link">下一步：回填推广链接</a>
+    </section>
+
+    <section class="guide-section tutorial-stage" id="submit-link" aria-labelledby="submit-link-title">
+      <h2 id="submit-link-title"><span class="stage-label">第九步</span>回填推广链接</h2>
+      <ol class="guide-list">
+        <li>在其他平台发布推广千问办公的文章或视频后，复制你实际发布的文章或视频链接。</li>
+        <li>打开任推邦小程序，进入「千问办公」任务，按任务页要求填写并提交作品链接。提交后确认已保存。</li>
+      </ol>
+      <p><strong>回填是必填项。</strong> 平台会按任务规则核验，未按要求回填不计单。具体要求以任推邦任务页为准。</p>
+    </section>
+  </article>
+</Site>

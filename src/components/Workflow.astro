@@ -1,0 +1,9 @@
+---
+interface Props { title: string; steps: string[]; source: string }
+const { title, steps, source } = Astro.props;
+---
+<figure class="workflow">
+  <figcaption><strong>{title}</strong> · 操作流程示意</figcaption>
+  <ol>{steps.map((step) => <li>{step}</li>)}</ol>
+  <a href={source}>查看官方文档中的原始界面与操作说明</a>
+</figure>

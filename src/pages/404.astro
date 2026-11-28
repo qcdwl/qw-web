@@ -1,0 +1,7 @@
+---
+import Site from '../layouts/Site.astro';
+import { site } from '../config/site';
+---
+<Site title="页面未找到" path="/404.html" description={`该页面不存在。你可以返回首页，或继续查看${site.name}的内容。`} noindex>
+  <section class="wrap story page-intro listing"><h1>页面未找到</h1><p>请检查地址，或从首页选择你要查看的内容。</p><p><a class="section-link" href="/">返回首页</a></p></section>
+</Site>

@@ -1,0 +1,77 @@
+---
+title: "千问办公电脑版下载安装教程：Windows和Mac完整指南"
+description: "从官方合集选择正确安装包，按 Windows 或 macOS 步骤安装千问办公，完成首次登录并排查常见问题。"
+slug: install-checklist
+type: tutorials
+category: "下载安装"
+published: 2026-11-19
+updated: 2026-11-19
+verified: 2026-11-19
+cover: /images/document.png
+coverAlt: "纸张和勾选清单的示意图"
+sources:
+  - label: "千问办公官方下载合集"
+    url: "https://qwenwork.cn/download"
+  - label: "Windows 安装指南（含官方界面）"
+    url: "https://docs.qwenwork.cn/install/windows"
+  - label: "macOS 安装指南（含官方界面）"
+    url: "https://docs.qwenwork.cn/install/macos"
+  - label: "桌面端使用链路与首次登录"
+    url: "https://docs.qwenwork.cn/getting-started/desktop-workflow"
+  - label: "客户端更新日志"
+    url: "https://docs.qwenwork.cn/release-notes/desktop"
+faq:
+  - question: "可以从本站直接选择 Windows 或 Mac 安装包吗？"
+    answer: "本站的推广按钮开放后进入官方合集。请在官方页面选择平台和芯片版本，安装包由官方提供。"
+  - question: "Windows ARM64 设备能安装吗？"
+    answer: "官方下载合集已列出 Windows ARM64 安装包。独立 Windows 安装指南仍只列 x86_64（AMD64）。在系统设置中核对架构后，以官方合集当时的选项和支持说明为准。"
+  - question: "登录网页完成了，客户端仍停在登录页怎么办？"
+    answer: "先切回最初发起登录的客户端，检查网络和浏览器的页面提示。重新从客户端发起登录，必要时使用官方设置中的网络诊断或联系支持。"
+---
+
+import Workflow from '../../components/Workflow.astro';
+
+## 选安装包之前，先确认系统
+
+千问办公（QwenWork）是一款面向办公任务的 AI 工具。它可以基于提供的材料推进任务并生成文件。桌面客户端适合处理电脑上的工作素材，具体适用情形见[千问办公是什么](/tutorials/what-is-qwenwork/)。
+
+以下结合官方下载合集与平台安装指南。合集已提供 Windows x64 和 ARM64 两种下载，独立安装指南仍只列 x86_64（AMD64）。选择安装包时以官方合集当前选项为准。两套客户端均需稳定网络。
+
+| 设备 | 官方指南列出的系统和架构 | 存储与包类型 |
+| --- | --- | --- |
+| Windows | Windows 10 或更新版本，下载合集列出 x64 与 ARM64 | 至少 500 MB 可用空间，安装包为 .exe |
+| Mac | macOS 14 或更新版本，Apple Silicon 或 Intel | 应用本身约 700 MB，另留产物空间，安装包为 .dmg |
+
+### 从官方合集定位正确版本
+
+在[本站下载安装页](/download/)使用已启用的入口，或直接查看文末的官方来源。进入官方合集后核对地址栏中的域名、平台和芯片类型。Windows 用户在「设置 → 系统 → 关于」看系统类型。Mac 用户在苹果菜单的「关于本机」看芯片或处理器。下载页的推荐标签便于选择，给另一台电脑下载时应以目标电脑的信息为准。
+
+## Windows 安装步骤
+
+1. 在官方合集选择 Windows 下对应的 x64 或 ARM64 项，等 .exe 完整下载。
+2. 打开安装程序，根据向导确认安装位置并执行安装。公司电脑提示管理员权限时，按单位的安装流程申请。
+3. 安装完成后，从开始菜单搜索「千问办公」。如果向导创建了桌面快捷方式，也可以从那里启动。
+
+## macOS 安装步骤
+
+1. 苹果芯片选择 Apple Silicon（ARM64），Intel 芯片选择 Intel（x64）。
+2. 打开 .dmg，将应用图标拖入「应用程序」，等待复制后在 Finder 弹出磁盘映像。
+3. 从「应用程序」或 Spotlight 打开千问办公，避免一直从磁盘映像运行。
+
+<Workflow title="从下载到进入工作界面" steps={['核对系统与芯片', '在官方合集下载', '运行安装包', '浏览器认证', '返回桌面端']} source="https://docs.qwenwork.cn/getting-started/desktop-workflow" />
+
+## 首次启动与登录
+
+桌面指南展示的流程是在客户端发起登录或注册，打开浏览器认证，完成后回到客户端。按当时页面提供的登录方式操作。确认登录状态后，新建一个简单任务检查收发是否正常。示例可以完全使用公开或自编材料。
+
+> 把这三项工作整理为待办清单：周三复核大纲；周五提交初稿；上线日期待确认。只使用这些信息，负责人缺失时写「待确认」。
+
+## 安装和启动排查
+
+### 安装程序打不开或系统提示风险
+
+核对下载是否完整、系统版本和包架构是否匹配。遇到系统安全拦截时，先核对文件出处与发布者，并查看官方帮助或联系 IT。请保留系统防护，尤其不要继续执行来源不明的文件。
+
+### 能启动却无法登录
+
+先检查浏览器是否完成身份验证，并切回原客户端。公司网络有代理时，查看[官方系统设置说明](https://docs.qwenwork.cn/desktop/settings)中的网络选项和网络诊断。报告问题时可附系统、芯片类型和错误原文，避免提交验证码或账号密码。

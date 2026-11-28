@@ -1,0 +1,10 @@
+---
+interface Props { src: string; caption: string }
+const { src, caption } = Astro.props;
+---
+{src && (
+  <figure class="guide-shot">
+    <img src={src} alt={caption} loading="lazy" decoding="async" />
+    <figcaption>{caption}</figcaption>
+  </figure>
+)}

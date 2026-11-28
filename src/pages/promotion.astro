@@ -1,0 +1,23 @@
+---
+import Site from '../layouts/Site.astro';
+import RewardCards from '../components/RewardCards.astro';
+import JoinProject from '../components/JoinProject.astro';
+import { campaign } from '../config/promotion';
+const path = '/promotion/';
+const title = '千问办公拉新参与方式与奖励政策';
+---
+<Site {title} {path} description="查看千问办公拉新 12 月档位、有效新客和首付分成说明，了解任推邦团队邀请码及申请专属下载链接的步骤。" crumbs={[{label:'拉新项目',href:path}]}>
+  <article class="wrap guide-width listing">
+    <header class="page-intro"><h1>{title}</h1><p>先加入推广团队，再申请任务。审核通过后，使用任务提供的专属下载链接。</p></header>
+    <section class="guide-section" id="commission" aria-labelledby="policy-title">
+      <h2 id="policy-title">{campaign.label}奖励</h2>
+      <p class="rule-meta">下列为任推邦已公布的奖励档位，实际适用标准以任务页为准。0 天 10 元档按任推邦最新价格表展示，有效条件以平台最终确认规则为准。<a href="https://rtbpt.com/index.php/index/show?catname=zixun_zuixin&amp;id=514">查看任推邦公告</a></p>
+      <RewardCards />
+    </section>
+    <section class="guide-section" id="apply" aria-labelledby="application-title">
+      <h2 id="application-title">怎样参与</h2>
+      <JoinProject codeId="promotion-invite-code" />
+    </section>
+    <a class="section-link" href="/project-guide/">查看完整项目教程</a>
+  </article>
+</Site>

@@ -1,0 +1,150 @@
+---
+import Site from '../layouts/Site.astro';
+import DownloadButtons from '../components/DownloadButtons.astro';
+import ProjectFlow from '../components/ProjectFlow.astro';
+import JoinProject from '../components/JoinProject.astro';
+import { getTemplateRepository, templateRepository } from '../config/template';
+import { benefitActivity } from '../config/benefits';
+import { campaign, baseReward, maximumReward, projectSteps } from '../config/promotion';
+
+const templateReady = Boolean(getTemplateRepository(templateRepository));
+
+const heroTags = ['无需编程基础', '免费项目教程', '免费网站模板', '学习AI建站'];
+const tierLabels = ['0天', '1天', '2天', '3天及以上'];
+
+const faq = [
+  { question: '装好软件就能拿推广奖励吗？', answer: '需要新用户通过你的专属链接归因，首次注册并有效使用。后续使用天数、首付订单和奖励以对应活动及平台核验为准。' },
+  { question: '一定要先做网站吗？', answer: '不一定，网站只是辅助推广的工具。申请千问办公专属下载链接需要一定的审核时间，等待期间可以先用千问办公把自己的推广网站做好。等专属下载链接审核通过，再让千问办公帮你添加到网站。检查无误后，就可以发布网站并按规则开展推广。' },
+  { question: '什么人可以领取一个月会员？', answer: '未在桌面端发起过任务、账号当前不在付费会员有效期的用户，登录桌面端完成一轮有效对话，按客户端活动提示操作并通过官方校验后，可获赠 30 天个人基础版会员。' },
+  { question: '邀请码和专属下载链接是同一个东西吗？', answer: '邀请码在任推邦注册时填，用于加入团队。专属下载链接由推广任务在审核通过后提供，用于软件推广归因。' },
+];
+---
+<Site title="千问办公拉新项目与新人教程" description="了解千问办公电脑版拉新项目、12 月奖励、参与步骤和新人会员条件，跟着教程准备并发布自己的项目落地页。" path="/" {faq}>
+  <section class="hero project-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">适合普通人的电脑副业项目</p>
+        <h1>千问办公拉新</h1>
+        <p class="hero-subtitle">推广奖励 · 最高{maximumReward}元/单</p>
+        <p class="hero-question">想在网上赚点钱，却不知道从哪里开始？</p>
+        <p class="hero-description">有一台电脑就可以学习操作，我会提供完整的项目教程、网站模板和提示词，教你利用AI制作一个和我这个一样的落地页，开展千问办公拉新，争取赚到自己的第一桶金。</p>
+        <ul class="hero-tags" aria-label="项目特点">
+          {heroTags.map((tag) => <li>{tag}</li>)}
+        </ul>
+        <div class="project-actions">
+          <a class="download-button" href="#join">立即参与项目</a>
+          <a class="download-secondary" href="/project-guide/">查看项目教程</a>
+        </div>
+      </div>
+      <aside class="hero-reward" aria-label="推广奖励">
+        <p class="hero-reward-number">{maximumReward}<span>元/单</span></p>
+        <p>每位达标新用户的最高奖励</p>
+        <dl class="hero-reward-tiers" aria-label="按后续有效使用天数划分的收益档位">
+          {campaign.tiers.map(({ amount }, index) => (
+            <div><dt>{tierLabels[index]}</dt><dd>{amount}元</dd></div>
+          ))}
+        </dl>
+        <div class="hero-reward-terms">
+          <p>新用户通过你的专属链接下载安装千问办公，在注册当天完成有效使用，符合基础奖励结算条件可获{baseReward}元/单。根据后续{campaign.windowDays}天内累计有效使用天数，最高可获{maximumReward}元/单。</p>
+          <p>符合条件的首次付费订单，额外享受<strong>{campaign.firstPaymentRate}%</strong>分佣。</p>
+          <p class="hero-reward-caption">实际收益以平台有效订单及结算规则为准。<a class="feature-link" href="/promotion/#commission">查看收益政策</a>。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap hero-followup">
+    <div class="intro-copy">
+      <p>如果你一直想在网上赚点钱，又不知道该做什么项目，可以先从这个项目开始，入门学习不需要你额外投入一分钱。</p>
+      <p>我会把网站模板、操作教程和需要用到的提示词都准备好，你不需要懂编程，也不需要有网络项目经验，跟着教程一步一步操作就行了。</p>
+      <p>除了推广千问办公获取收益，你还能学会如何利用AI搭建网站。以后做其他网络项目，这些方法一样能用得上。</p>
+      <p class="rule-meta">免费入门以免费模板、教程和符合资格的会员及网页托管权益为前提。后续运营成本取决于你选用的服务。</p>
+    </div>
+  </div>
+
+  <section class="band project-principle" id="principle" aria-labelledby="principle-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="principle-title">项目原理</h2></div></div>
+      <div class="intro-copy">
+        <p>这个项目主要是推广千问办公电脑版。</p>
+        <p>申请推广任务并通过审核后，你会拿到一个属于自己的千问办公软件专属下载链接，别人可以通过这个链接下载安装千问办公。</p>
+        <p>你可以介绍这个拉新项目，也可以从自己用过的功能讲起，比如做 PPT、处理 Excel 或做一个网页。用户下载、首次注册并达到有效使用条件后，你就能获得对应的收益。</p>
+      </div>
+      <ProjectFlow label="千问办公拉新流程" steps={['获取专属链接', '推广千问办公', '用户下载安装并有效使用', '获得推广收益']} />
+    </div>
+  </section>
+
+  <section class="band" id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="join-title">参与项目</h2><p>先加入推广团队，再申请千问办公任务。</p></div></div>
+      <JoinProject codeId="home-invite-code" />
+      <a class="section-link project-guide-link" href="/project-guide/#register">从注册开始</a>
+    </div>
+  </section>
+
+  <section class="band tinted" id="membership" aria-labelledby="membership-title">
+    <div class="wrap member-panel">
+      <div>
+        <h2 id="membership-title">免费领取一个月会员</h2>
+        <p>后面的项目教程会用到千问办公。符合活动条件的新用户下载安装电脑版，登录后和千问办公完成一轮有效对话，再按客户端活动提示操作。通过官方校验后可领取30天个人基础版会员。</p>
+        <p>领到会员后，可以先利用免费的会员额度，把自己的推广网站做好。</p>
+        <p class="rule-meta">资格、发放及首购优惠影响以官方活动说明和账号校验为准。<a href={benefitActivity.sourceUrl}>查看官方活动条件</a></p>
+      </div>
+      <DownloadButtons label="下载千问办公电脑版" secondary={{href:'/benefits/',label:'查看领取步骤'}} />
+    </div>
+  </section>
+
+  <section class="band" id="website" aria-labelledby="website-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="website-title">为什么要做一个网站</h2></div></div>
+      <div class="intro-copy">
+        <p>大家现在看到的这个网站，就是我用来推广千问办公的，你也可以做一个和我一样的网站。用免费模板和账号已有额度，制作这样的网站可以做到 0 成本。</p>
+        <p>很多网络项目其实都是这个思路，先做好一个落地页，再去其他平台做推广，把感兴趣的用户引导到自己的网站，完成转化。关键是咱们这个模板还是免费的。</p>
+        {templateReady && <p>我把本站做成了免费模板，也给大家准备好了提示词。你只需要填写自己的网站名称和邀请码，就可以生成整个网站的提示词。专属下载链接可在审核通过后再添加。把完整的提示词发给千问办公，它就会按模板帮你做出一个和本站类似的网站。</p>}
+        <p>哪里不满意就改哪里，比如想改网站名称，直接告诉千问办公「帮我把网站名称改成XXX」即可。</p>
+        <p>网站做好之后，还可以利用千问办公自带的网页发布功能，把网站发布到网上，不需要自己购买服务器和域名，具体以账号权益为准。</p>
+      </div>
+      <a class="download-button project-guide-link" href="/project-guide/#template-generator">制作我的网站</a>
+      <ProjectFlow label="推广落地页流程" steps={['其他平台推广', '自己的落地页', '用户下载安装千问办公并有效使用', '获得收益']} />
+    </div>
+  </section>
+
+  <section class="band tinted" id="tutorial" aria-labelledby="tutorial-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="tutorial-title">项目教程</h2><p>从注册任推邦、制作网站，到发布内容并回填推广链接。</p></div><a class="section-link" href="/project-guide/">查看完整项目教程</a></div>
+      <ol class="project-step-grid">
+        {projectSteps.map(({ id, title, text }, index) => <li class:list={['feature', { 'project-step-final': id === 'submit-link' }]}><span class="step-number" aria-hidden="true">{index + 1}</span><h3><a class="feature-link" href={`/project-guide/#${id}`}>{title}</a></h3><p>{text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="earn" aria-labelledby="earn-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="earn-title">网站做好了，怎么赚钱</h2></div></div>
+      <div class="earn-grid">
+        <div class="feature"><h3><span class="step-number">01</span>推广千问办公赚钱</h3>
+          <p>千问办公可以制作PPT、处理Excel、搭建网站，还有很多实用功能。</p>
+          <p>你可以围绕这些功能做推广，把感兴趣的用户引导到自己的落地页。别人通过你的专属链接下载安装千问办公，并达到有效使用条件，你就可以获得相应的推广收益。</p>
+        </div>
+        <div class="feature"><h3><span class="step-number">02</span>分享千问办公拉新项目赚钱</h3>
+          <p>就像你现在看到的这个网站一样，千问办公拉新本身也是一个可以分享的项目。</p>
+          <p>你的网站做好之后，也可以分享这个项目。别人看到你的网页，对项目感兴趣，就可以按照教程学习制作自己的落地页。</p>
+          <p>其中有真实软件需求的用户，通过你的专属链接下载安装并有效使用千问办公，符合结算条件后，你同样可以获得推广收益。</p>
+          <p>项目方目前提供了相应的推广奖励，有兴趣就可以尝试做起来，不需要把事情想得太复杂。</p>
+        </div>
+        <div class="feature"><h3><span class="step-number">03</span>学会搭建网站，可以做更多网络项目</h3>
+          <p>千问办公拉新只是一个项目，搭建网站的方法是通用的。</p>
+          <p>很多网络项目都是先做好一个落地页，再去其他平台推广，把感兴趣的用户引导到自己的网站。</p>
+          <p>以后想做其他网络项目，需要什么样的网站，都可以尝试让千问办公帮你制作。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tinted" id="faq">
+    <div class="wrap faq-layout">
+      <div><h2>常见问题</h2><p>加入团队、会员资格和推广奖励。</p></div>
+      <div class="faq-list">{faq.map(({question,answer}) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    </div>
+  </section>
+</Site>

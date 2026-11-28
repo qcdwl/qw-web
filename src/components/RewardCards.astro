@@ -1,0 +1,15 @@
+---
+import { campaign, baseReward, maximumReward } from '../config/promotion';
+---
+<div class="policy-intro"><p>新用户通过你的专属链接，在下载当天完成首次注册和有效使用，推广者可获 <strong>{baseReward} 元/单</strong> 基础推广奖励，最高 <strong>{maximumReward} 元/单</strong>。结算以平台核验为准。</p></div>
+<div class="reward-grid">
+  {campaign.tiers.map(({ condition, amount }) => <div class:list={['reward-tile', { 'reward-tile-max': amount === maximumReward }]}>
+    <p>{condition}</p>
+    <strong>{amount}<small>元/单</small></strong>
+  </div>)}
+</div>
+<div class="policy-notes">
+  <p><strong>进阶奖励。</strong> 首次有效使用后的 {campaign.windowDays} 天内，按累计有效使用天数对应档位结算。</p>
+  <p><strong>首付分成。</strong> 符合条件的首次付费订单额外享受 {campaign.firstPaymentRate}% 分成。官方赠送会员属于免费权益。</p>
+  <p class="rule-meta">{campaign.source}</p>
+</div>

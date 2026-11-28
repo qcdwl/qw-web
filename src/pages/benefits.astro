@@ -1,0 +1,55 @@
+---
+import Site from '../layouts/Site.astro';
+import DownloadButtons from '../components/DownloadButtons.astro';
+import { benefitActivity } from '../config/benefits';
+
+const path = '/benefits/';
+const title = '千问办公30天会员怎么领取？电脑版新人福利教程';
+const faq = [
+  { question: '以前下载过千问办公的老用户可以领 500 积分吗？', answer: '下载过但从未在桌面端发起任务的账号，也可由官方核验首次激活资格。按官方公告，账号在付费会员有效期内，首次发任务后可获 500 积分；其余符合条件的账号完成一轮有效对话并按客户端活动提示操作，经官方校验后可领取 30 天个人基础版会员。' },
+  { question: '完成任务后在哪里查福利？', answer: '用参与活动的账号登录，在客户端左下角的设置中打开「订阅和用量」。查看个人会员状态或积分记录。' },
+  { question: '领取赠送会员算首笔付费吗？', answer: '活动赠送的会员属于免费权益，不构成付费订单。领取后会失去活动期间的双十一首购优惠资格，且无法通过退还赠送权益恢复资格。' },
+];
+---
+<Site {title} {path} description="查看千问办公桌面端限时新人活动的资格、新手任务和到账入口，区分 30 天个人基础版会员与 500 积分，并了解首购优惠影响。" crumbs={[{ label: '新人福利', href: path }]} {faq}>
+  <article class="wrap guide-width listing">
+    <header class="page-intro"><h1>{title}</h1><p>由千问办公官方发放。登录桌面端后完成账号对应的任务，福利以官方资格校验为准。</p></header>
+    <div class="guide-callout" aria-label="活动时间">
+      <p><strong>官方限时活动。</strong> 2026 年 11 月 14 日 16:00（北京时间）起，结束时间以官方公告为准。</p>
+      <p class="rule-meta">核对日期 <time datetime={benefitActivity.verifiedOn}>{benefitActivity.verifiedOn}</time> · <a href={benefitActivity.sourceUrl}>查看官方活动公告</a></p>
+      <DownloadButtons />
+    </div>
+    <section class="guide-section" aria-labelledby="eligibility">
+      <h2 id="eligibility">先确认账号属于哪一类</h2>
+      <p><strong>以前下载或安装过也可以核验资格。</strong> 首次激活看账号是否在桌面端发起过任务。已经发起过桌面任务的账号无法参加这项活动；未发起过的账号按下面的两种情况核验福利。</p>
+      <div class="guide-pair">
+        {benefitActivity.options.map(({ label, eligibility, task }) => <div class="feature benefit-card">
+          <h3>{label}</h3><p><strong>{eligibility}</strong></p><p>{task}</p>
+        </div>)}
+      </div>
+      <aside class="guide-callout benefit-warning">
+        <strong>准备首购的用户，请先确认优惠。</strong>
+        <p>领取赠送的个人基础版会员后，活动期间的双十一首购优惠将无法再使用。官方不支持退还赠送会员来恢复首购资格。赠送会员是免费活动福利，不构成付费订单。</p>
+      </aside>
+    </section>
+    <section class="guide-section" aria-labelledby="steps">
+      <h2 id="steps">完成活动任务并查到账</h2>
+      <ol class="guide-list">
+        <li><strong>下载安装。</strong> Windows x64 使用上方安装包入口，macOS 进入官方合集后选择适配版本。也可先看<a href="/tutorials/install-checklist/">Windows 和 Mac 安装指南</a>。</li>
+        <li><strong>登录并完成对应任务。</strong> 无有效付费会员的账号先完成一轮有效对话，再按客户端活动提示操作。如页面要求点击领取、授权或完成其他步骤，请按提示完成。已有有效付费会员的账号首次在桌面端发起任意任务。</li>
+        <li><strong>等待官方校验与发放。</strong> 官方校验通过后，权益通常当天发至参与活动的账号。会员期限从激活会员当日算起。</li>
+        <li><strong>核对领取结果。</strong> 在桌面端左下角进入设置，再打开「订阅和用量」。超过 7 天仍未到账时，联系千问办公官方客服，并准备账号 UID 和会员订阅状态截图。</li>
+      </ol>
+    </section>
+    <section class="guide-section faq-list" aria-labelledby="benefit-faq">
+      <h2 id="benefit-faq">新人福利常见问题</h2>
+      {faq.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+    </section>
+    <aside class="guide-callout">
+      <h2>体验后可以尝试做一份推广素材</h2>
+      <p>用真实操作记录准备文章或口播脚本。想正式参与推广，请先核对授权流程。</p>
+      <a class="section-link" href="/toolkit/">打开推广实战工具箱</a>
+      <a class="section-link" href="/promotion/">了解拉新项目</a>
+    </aside>
+  </article>
+</Site>

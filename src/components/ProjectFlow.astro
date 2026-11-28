@@ -1,0 +1,7 @@
+---
+interface Props { steps: string[]; label: string }
+const { steps, label } = Astro.props;
+---
+<ol class="project-flow" aria-label={label}>
+  {steps.map((step, index) => <li><span aria-hidden="true">{index + 1}</span>{step}</li>)}
+</ol>

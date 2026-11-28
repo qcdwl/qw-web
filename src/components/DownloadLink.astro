@@ -1,0 +1,35 @@
+---
+import { download } from '../config/downloads';
+import type { DownloadPlatform } from '../config/downloads';
+interface Props { label?: string; class?: string; platform?: DownloadPlatform }
+const { label = download.buttonText, class: className = 'download-button', platform = 'auto' } = Astro.props;
+const href = platform === 'windows' ? download.windowsUrl : download.macUrl;
+---
+<a class={className} href={href || undefined} rel="sponsored"
+  role={!href ? 'link' : undefined}
+  aria-disabled={!href ? 'true' : undefined}
+  title={!href ? '专属下载链接待提供' : undefined}
+  data-windows-href={platform === 'auto' ? download.windowsUrl : undefined}
+  data-download-click={download.trackClick ? 'official-download' : undefined}>
+  {label}
+</a>
+<script>
+  import { isWindowsDesktop } from '../config/downloads';
+  const platform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ?? '';
+  if (isWindowsDesktop(platform, navigator.userAgent)) {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-windows-href]')) {
+      const href = link.dataset.windowsHref;
+      if (href) {
+        link.setAttribute('href', href);
+        link.removeAttribute('role');
+        link.removeAttribute('aria-disabled');
+        link.removeAttribute('title');
+      } else {
+        link.removeAttribute('href');
+        link.setAttribute('role', 'link');
+        link.setAttribute('aria-disabled', 'true');
+        link.title = '专属下载链接待提供';
+      }
+    }
+  }
+</script>

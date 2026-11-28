@@ -1,0 +1,18 @@
+---
+import DownloadLink from './DownloadLink.astro';
+import type { DownloadPlatform } from '../config/downloads';
+
+interface Props { label?: string; secondary?: { href: string; label: string }; platforms?: boolean }
+const { label, secondary, platforms = false } = Astro.props;
+const choices: { label: string; platform: DownloadPlatform }[] = [
+  { label: '下载 Windows x64 安装包', platform: 'windows' },
+  { label: '前往 macOS 下载入口', platform: 'mac' },
+];
+---
+<div class="download-actions">
+  <div class="download-controls">
+    {platforms ? choices.map((choice) => <DownloadLink {...choice} />) : <DownloadLink {label} />}
+    {secondary && <a class="download-secondary" href={secondary.href}>{secondary.label}</a>}
+  </div>
+  <p class="download-note">Windows 下载为 x64 安装包。macOS 和其他设备可通过官方合集查看适配版本。</p>
+</div>

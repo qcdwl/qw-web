@@ -1,0 +1,16 @@
+---
+import { articlePath, dateText } from '../lib/content';
+import type { Entry } from '../lib/content';
+interface Props { entry: Entry; compact?: boolean }
+const { entry, compact = false } = Astro.props;
+const { title, description, category, cover, coverAlt, published } = entry.data;
+---
+<article class:list={['article-card', { compact }]}>
+  {!compact && <img class="card-cover" src={cover} alt={coverAlt} width="840" height="435" loading="lazy" decoding="async" />}
+  <div class="card-content">
+    <p class="card-meta">{category}</p>
+    <h3><a href={articlePath(entry)}>{title}</a></h3>
+    <p class="card-description">{description}</p>
+    {compact && <time datetime={dateText(published)}>{dateText(published)}</time>}
+  </div>
+</article>

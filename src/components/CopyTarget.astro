@@ -1,0 +1,36 @@
+---
+interface Props { target: string; label: string; disabled?: boolean }
+const { target, label, disabled } = Astro.props;
+---
+<div class="copy-controls">
+  <button type="button" class="copy-button" data-copy-target={target} hidden disabled={disabled}>{label}</button>
+  <span class="copy-status" role="status"></span>
+</div>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy-target]')) {
+    const target = document.getElementById(button.dataset.copyTarget ?? '');
+    const status = button.parentElement?.querySelector('[role="status"]');
+    if (!target || !status) continue;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const value = target instanceof HTMLTextAreaElement ? target.value : target.textContent ?? '';
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = '已复制。';
+      } catch {
+        if (target instanceof HTMLTextAreaElement) {
+          target.focus();
+          target.select();
+        } else {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+        }
+        status.textContent = '请手动复制已选中的内容。';
+      }
+    });
+  }
+</script>

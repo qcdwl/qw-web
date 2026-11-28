@@ -1,0 +1,26 @@
+---
+import { enrollment } from '../config/promotion';
+import CopyTarget from './CopyTarget.astro';
+interface Props { codeId: string }
+const { codeId } = Astro.props;
+---
+<div class="join-card">
+  <div>
+    <ol class="guide-list join-steps">
+      <li>微信搜索小程序「<strong>{enrollment.miniProgram}</strong>」。</li>
+      <li>注册时填写下方邀请码，即可加入我们的推广团队。</li>
+      <li>找到千问办公推广任务并提交申请。审核通过后，在任务里领取自己的专属下载链接。</li>
+    </ol>
+    <div class="invite-box">
+      <div><span>团队邀请码</span><code id={codeId}>{enrollment.inviteCode || '待填写'}</code></div>
+      <CopyTarget target={codeId} label="复制邀请码" disabled={!enrollment.inviteCode} />
+    </div>
+  </div>
+  <div class="join-qr">
+    {enrollment.qrImage ? (
+      <img src={enrollment.qrImage} alt={`${enrollment.miniProgram}微信小程序码`} width="160" height="160" loading="lazy" />
+    ) : (
+      <div class="qr-pending"><strong>微信搜索</strong><span>在微信小程序中搜索「{enrollment.miniProgram}」</span></div>
+    )}
+  </div>
+</div>

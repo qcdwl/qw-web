@@ -1,0 +1,20 @@
+---
+import Site from '../layouts/Site.astro';
+import DownloadButtons from '../components/DownloadButtons.astro';
+const title = '下载安装';
+const path = '/download/';
+---
+<Site title="千问办公电脑版下载与安装" {path} description="打开千问办公电脑版官方合集下载入口，了解 Windows 和 macOS 的安装准备、系统架构及首次登录流程。" crumbs={[{ label: title, href: path }]}>
+  <div class="wrap story listing">
+    <header class="page-intro"><h1>千问办公电脑版下载</h1><p>根据你的电脑系统选择入口。</p></header>
+    <div class="download-panel"><DownloadButtons platforms /></div>
+    <div class="prose">
+      <h2>确认系统与设备</h2>
+      <p>Windows 可在「设置 → 系统 → 关于」查看系统类型。Mac 可在苹果菜单的「关于本机」查看 macOS 版本和芯片类型。</p>
+      <h2>核对安装包与登录方式</h2>
+      <p>运行安装包前，核对来源与发布者。公司设备可能需要管理员授权。首次登录通常在浏览器中完成认证后返回客户端。</p>
+      <p><a href="/tutorials/install-checklist/">查看 Windows 和 Mac 完整安装指南</a></p>
+      <p><a href="/benefits/">查看首次激活桌面端的新人福利</a></p>
+    </div>
+  </div>
+</Site>
