@@ -25,6 +25,12 @@ document.title = config.siteName;
 fill('[data-site]', config.siteName);
 fill('[data-product]', config.productName);
 fill('[data-program]', config.programName);
+const teamContact = find('[data-team-contact]');
+const teamWechat = config.teamWechat?.trim();
+if (teamContact && teamWechat) {
+  fill('[data-team-wechat]', teamWechat);
+  teamContact.hidden = false;
+}
 const windowsReady = setLink(find('[data-download="windows"]'), config.windowsUrl);
 const macReady = setLink(find('[data-download="mac"]'), config.macUrl);
 const downloadsReady = windowsReady || macReady;
