@@ -65,18 +65,30 @@ if (config.miniProgramImage && /^\.\/[\w./-]+$/.test(config.miniProgramImage)) {
   image.hidden = false;
 }
 
-const { period, sourceUrl, tiers, summary } = config.campaign;
+const { period, sourceUrl, tiers, summary, highestReward } = config.campaign;
 if (period && tiers.length && setLink(find('[data-rule]'), sourceUrl)) {
   fill('[data-period]', period);
   fill('[data-summary]', summary);
-  for (const { condition, reward } of tiers) {
-    const row = document.createElement('div');
-    const label = document.createElement('dt');
-    const amount = document.createElement('dd');
-    label.textContent = condition;
-    amount.textContent = reward;
-    row.append(label, amount);
-    find('[data-tiers]').append(row);
+  for (const list of document.querySelectorAll('[data-tiers]')) {
+    for (const { condition, reward } of tiers) {
+      const row = document.createElement('div');
+      const label = document.createElement('dt');
+      const amount = document.createElement('dd');
+      label.textContent = condition;
+      amount.textContent = reward;
+      row.append(label, amount);
+      list.append(row);
+    }
   }
   find('[data-campaign]').hidden = false;
+
+  const heroCampaign = find('[data-hero-campaign]');
+  if (heroCampaign) {
+    heroCampaign.hidden = false;
+    find('[data-hero-fallback]').hidden = true;
+    if (highestReward?.trim()) {
+      fill('[data-highest-reward]', highestReward.trim());
+      for (const headline of document.querySelectorAll('[data-hero-amount]')) headline.hidden = false;
+    }
+  }
 }
