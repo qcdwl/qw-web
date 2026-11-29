@@ -1,6 +1,6 @@
 export const tutorialImages = {
   register: '',
-  apply: '',
+  apply: '/images/rentuibang-h5-link.jpg',
   links: '',
   benefit: '',
 };

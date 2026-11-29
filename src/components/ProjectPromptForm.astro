@@ -5,19 +5,17 @@ import CopyTarget from './CopyTarget.astro';
 const repository = getTemplateRepository(templateRepository);
 ---
 <div id="template-generator" class="prompt-generator" data-project-generator data-repository={repository ?? ''}>
-  {!repository && <p class="guide-callout" id="template-access">现在无法生成建站指令。可先在第三步准备好自己的邀请码。</p>}
-  <p class="rule-meta">「Windows 安装包链接」填入 Windows 专属下载链接一栏，「官网横幅链接」填入 macOS 专属下载链接一栏。<a href="#apply-task">查看两次推广申请怎么做</a></p>
-  <p class="rule-meta">如果你的推广链接还在审核中，也可以先把网站做好，审核通过后再添加自己的推广链接。</p>
+  {!repository && <p class="guide-callout" id="template-access">现在无法生成建站指令。可先准备好自己的邀请码。</p>}
+  <p class="rule-meta">使用任推邦审核通过的「移动端H5承接页链接」。<a href="#apply-task">查看申请步骤</a></p>
+  <p class="rule-meta">推广链接申请需要一定审核时间。可以先把网站做好，拿到专属链接后再添加。</p>
   <fieldset class="generator-fields" disabled={!repository}>
     <legend class="sr-only">制作你的推广网站</legend>
     <label for="project-name">网站名称（必填）</label>
     <input id="project-name" data-input="name" required maxlength="80" autocomplete="off" placeholder="例如：我的办公推广站" />
     <label for="project-invite">自己的任推邦邀请码（必填）</label>
     <input id="project-invite" data-input="invite" required inputmode="numeric" autocomplete="off" placeholder="填你自己的邀请码" />
-    <label for="project-windows">Windows 专属下载链接（选填）</label>
-    <input id="project-windows" data-input="windows" type="url" autocomplete="off" placeholder="暂未审核通过，可以先不填。" />
-    <label for="project-mac">macOS 专属下载链接（选填）</label>
-    <input id="project-mac" data-input="mac" type="url" autocomplete="off" placeholder="暂未审核通过，可以先不填。" />
+    <label for="project-h5">千问办公专属下载链接（H5领券链接，选填）</label>
+    <input id="project-h5" data-input="h5" type="url" autocomplete="off" placeholder="暂未审核通过，可以先不填。" />
   </fieldset>
   {repository && <>
     <div class="generator-actions">
@@ -45,7 +43,7 @@ const repository = getTemplateRepository(templateRepository);
     const status = generator.querySelector<HTMLElement>('[data-generator-status]');
     const copyStatus = generator.querySelector('.copy-status');
     const readInput = (name: string) => generator.querySelector<HTMLInputElement>(`[data-input="${name}"]`)?.value.trim() ?? '';
-    const readForm = () => ({ name: readInput('name'), invite: readInput('invite'), windows: readInput('windows'), mac: readInput('mac') });
+    const readForm = () => ({ name: readInput('name'), invite: readInput('invite'), h5: readInput('h5') });
 
     if (output && result && copyButton && generateButton && status) {
       const initialStatus = status.textContent;

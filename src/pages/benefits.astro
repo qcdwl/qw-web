@@ -11,9 +11,9 @@ const faq = [
   { question: '领取赠送会员算首笔付费吗？', answer: '活动赠送的会员属于免费权益，不构成付费订单。领取后会失去活动期间的双十一首购优惠资格，且无法通过退还赠送权益恢复资格。' },
 ];
 ---
-<Site {title} {path} description="查看千问办公桌面端限时新人活动的资格、新手任务和到账入口，区分 30 天个人基础版会员与 500 积分，并了解首购优惠影响。" crumbs={[{ label: '新人福利', href: path }]} {faq}>
+<Site {title} {path} description="查看千问办公桌面端限时新人活动的资格、有效对话和到账入口，区分 30 天个人基础版会员与 500 积分，并了解首购优惠影响。" crumbs={[{ label: '新人福利', href: path }]} {faq}>
   <article class="wrap guide-width listing">
-    <header class="page-intro"><h1>{title}</h1><p>由千问办公官方发放。登录桌面端后完成账号对应的任务，福利以官方资格校验为准。</p></header>
+    <header class="page-intro"><h1>{title}</h1><p>由千问办公官方发放。符合条件的新用户下载安装电脑版后，登录并完成一轮有效对话，再按客户端提示操作。通过官方校验后，可领取 30 天个人基础版会员。领到会员后，可以先用会员额度制作推广网站。</p></header>
     <div class="guide-callout" aria-label="活动时间">
       <p><strong>官方限时活动。</strong> 2026 年 11 月 14 日 16:00（北京时间）起，结束时间以官方公告为准。</p>
       <p class="rule-meta">核对日期 <time datetime={benefitActivity.verifiedOn}>{benefitActivity.verifiedOn}</time> · <a href={benefitActivity.sourceUrl}>查看官方活动公告</a></p>
@@ -35,7 +35,7 @@ const faq = [
     <section class="guide-section" aria-labelledby="steps">
       <h2 id="steps">完成活动任务并查到账</h2>
       <ol class="guide-list">
-        <li><strong>下载安装。</strong> Windows x64 使用上方安装包入口，macOS 进入官方合集后选择适配版本。也可先看<a href="/tutorials/install-checklist/">Windows 和 Mac 安装指南</a>。</li>
+        <li><strong>下载安装。</strong> 打开上方 H5 领券页，按页面提示下载并安装对应系统的电脑版。也可先看<a href="/tutorials/install-checklist/">Windows 和 Mac 安装指南</a>。</li>
         <li><strong>登录并完成对应任务。</strong> 无有效付费会员的账号先完成一轮有效对话，再按客户端活动提示操作。如页面要求点击领取、授权或完成其他步骤，请按提示完成。已有有效付费会员的账号首次在桌面端发起任意任务。</li>
         <li><strong>等待官方校验与发放。</strong> 官方校验通过后，权益通常当天发至参与活动的账号。会员期限从激活会员当日算起。</li>
         <li><strong>核对领取结果。</strong> 在桌面端左下角进入设置，再打开「订阅和用量」。超过 7 天仍未到账时，联系千问办公官方客服，并准备账号 UID 和会员订阅状态截图。</li>

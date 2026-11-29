@@ -5,7 +5,7 @@ import ProjectFlow from '../components/ProjectFlow.astro';
 import JoinProject from '../components/JoinProject.astro';
 import { getTemplateRepository, templateRepository } from '../config/template';
 import { benefitActivity } from '../config/benefits';
-import { campaign, baseReward, maximumReward, projectSteps } from '../config/promotion';
+import { campaign, maximumReward, projectSteps } from '../config/promotion';
 
 const templateReady = Boolean(getTemplateRepository(templateRepository));
 
@@ -19,7 +19,7 @@ const faq = [
   { question: '邀请码和专属下载链接是同一个东西吗？', answer: '邀请码在任推邦注册时填，用于加入团队。专属下载链接由推广任务在审核通过后提供，用于软件推广归因。' },
 ];
 ---
-<Site title="千问办公拉新项目与新人教程" description="了解千问办公电脑版拉新项目、12 月奖励、参与步骤和新人会员条件，跟着教程准备并发布自己的项目落地页。" path="/" {faq}>
+<Site title="千问办公拉新项目与新人教程" description="了解千问办公电脑版拉新项目、收益档位、参与步骤和新人会员条件，跟着教程准备并发布自己的项目落地页。" path="/" {faq}>
   <section class="hero project-hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -45,9 +45,9 @@ const faq = [
           ))}
         </dl>
         <div class="hero-reward-terms">
-          <p>新用户通过你的专属链接下载安装千问办公，在注册当天完成有效使用，符合基础奖励结算条件可获{baseReward}元/单。根据后续{campaign.windowDays}天内累计有效使用天数，最高可获{maximumReward}元/单。</p>
+          <p>新用户通过你的专属 H5 链接下载，完成首次注册并有效使用后，可获基础奖励。首次有效使用后的 {campaign.windowDays} 天内，按累计有效使用天数结算，最高 {maximumReward} 元/单。</p>
           <p>符合条件的首次付费订单，额外享受<strong>{campaign.firstPaymentRate}%</strong>分佣。</p>
-          <p class="hero-reward-caption">实际收益以平台有效订单及结算规则为准。<a class="feature-link" href="/promotion/#commission">查看收益政策</a>。</p>
+          <p class="hero-reward-caption">实际收益以任推邦任务规则及平台核验结算为准。<a class="feature-link" href="/promotion/#commission">查看收益政策</a>。</p>
         </div>
       </aside>
     </div>
@@ -86,8 +86,8 @@ const faq = [
     <div class="wrap member-panel">
       <div>
         <h2 id="membership-title">免费领取一个月会员</h2>
-        <p>后面的项目教程会用到千问办公。符合活动条件的新用户下载安装电脑版，登录后和千问办公完成一轮有效对话，再按客户端活动提示操作。通过官方校验后可领取30天个人基础版会员。</p>
-        <p>领到会员后，可以先利用免费的会员额度，把自己的推广网站做好。</p>
+        <p>符合活动条件的新用户下载安装千问办公电脑版，登录后与千问办公完成一轮有效对话，按客户端提示操作并通过官方校验后，可领取 30 天个人基础版会员。</p>
+        <p>领到会员后，可以先利用会员提供的额度制作自己的推广网站。</p>
         <p class="rule-meta">资格、发放及首购优惠影响以官方活动说明和账号校验为准。<a href={benefitActivity.sourceUrl}>查看官方活动条件</a></p>
       </div>
       <DownloadButtons label="下载千问办公电脑版" secondary={{href:'/benefits/',label:'查看领取步骤'}} />

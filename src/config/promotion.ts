@@ -8,10 +8,9 @@ export const enrollment = {
 };
 
 export const campaign = {
-  label: '12 月拉新活动',
   windowDays: 7,
   firstPaymentRate: 20,
-  source: '依据项目方提供的 12 月活动资料整理，实际资格和结算以任推邦任务页及平台核验为准。',
+  source: '按项目方提供的任务资料整理。任务是否开放、适用资格和结算以任推邦任务页及平台核验为准。',
   tiers: [
     { condition: '当天下载、首次注册并有效使用', amount: 10 },
     { condition: '后续累计 1 个有效使用日', amount: 15 },
@@ -25,12 +24,12 @@ export const maximumReward = Math.max(...campaign.tiers.map(({ amount }) => amou
 
 export const projectSteps = [
   { id: 'register', title: '注册任推邦', text: `微信搜索小程序「${enrollment.miniProgram}」，填写邀请码${enrollment.inviteCode ? ` ${enrollment.inviteCode}` : ''}，即可加入我们的推广团队。` },
-  { id: 'apply-task', title: '申请千问办公推广任务', text: '找到千问办公任务，先看规则，再按页面指引申请。' },
-  { id: 'get-links', title: '获取邀请码和专属下载链接', text: '记下自己的邀请码，并分别复制 Windows 和 macOS 链接。' },
-  { id: 'claim', title: '下载千问办公并领取会员', text: '选对电脑版，登录后完成账号对应的活动任务。' },
-  { id: 'make', title: '让千问办公帮你做网站', text: '准备站名和邀请码，专属下载链接审核通过后可补填。' },
-  { id: 'edit', title: '修改网站', text: '复制对应指令，改完在电脑和手机上确认。' },
+  { id: 'apply-task', title: '申请千问办公推广任务', text: '查看任务规则，添加媒体账号，只选择「移动端H5承接页链接」，提交后等待审核。' },
+  { id: 'claim', title: '下载千问办公并领取会员', text: '安装电脑版并登录，完成一轮有效对话，按客户端提示操作。符合条件并通过官方校验后可领取 30 天个人基础版会员。' },
+  { id: 'make', title: '让千问办公帮你做网站', text: '用免费 GitHub 模板和现成的 AI 指令制作网页。专属 H5 链接还在审核时，可以先做网站。' },
+  { id: 'edit', title: '修改网站', text: '按需要修改站名、渠道邀请码和文案，并检查电脑和手机的显示效果。' },
+  { id: 'add-h5', title: '添加专属 H5 链接', text: '审核通过后填写自己的 H5 承接页链接。全站下载和会员领取按钮会使用同一条链接。' },
   { id: 'publish', title: '发布网站', text: '核对内容和链接后，按账号权限用 QwenWork Pages 发布。' },
   { id: 'start-promotion', title: '开始推广', text: '通过获准的平台，把有需求的人引导到自己的网页。' },
-  { id: 'submit-link', title: '回填推广链接', text: '在其他平台发布推广文章或视频后，把作品链接回填到任推邦小程序的「千问办公」任务。回填是必填项，平台会核验，未按要求回填不计单。' },
+  { id: 'submit-link', title: '回填推广作品链接', text: '在其他平台发布推广文章或视频后，把作品链接回填到任推邦小程序的「千问办公」任务。回填的是已发布的作品网址。平台会核验，未按要求回填可能不予结算。' },
 ];

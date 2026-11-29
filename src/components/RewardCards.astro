@@ -1,7 +1,7 @@
 ---
 import { campaign, baseReward, maximumReward } from '../config/promotion';
 ---
-<div class="policy-intro"><p>新用户通过你的专属链接，在下载当天完成首次注册和有效使用，推广者可获 <strong>{baseReward} 元/单</strong> 基础推广奖励，最高 <strong>{maximumReward} 元/单</strong>。结算以平台核验为准。</p></div>
+<div class="policy-intro"><p>新用户通过你的专属 H5 链接，在下载当天完成首次注册和有效使用，推广者可获 <strong>{baseReward} 元/单</strong> 基础推广奖励，最高 <strong>{maximumReward} 元/单</strong>。结算以平台核验为准。</p></div>
 <div class="reward-grid">
   {campaign.tiers.map(({ condition, amount }) => <div class:list={['reward-tile', { 'reward-tile-max': amount === maximumReward }]}>
     <p>{condition}</p>
