@@ -1,0 +1,75 @@
+---
+import { download } from '../config/downloads';
+import { getHttpsUrl } from '../lib/https-url';
+const choices = [
+  { device: 'windows', label: 'Windows 电脑版下载', url: download.windowsUrl },
+  { device: 'macos', label: 'macOS 电脑版下载', url: download.macosUrl },
+  { device: 'h5', label: '手机领取会员礼包', url: download.qwenworkH5Url },
+] as const;
+---
+<dialog class="download-chooser" id="download-chooser" aria-labelledby="download-chooser-title">
+  <h2 id="download-chooser-title">选择下载方式</h2>
+  <p class="download-note" data-download-message role="status" hidden></p>
+  <div class="download-options">
+    {choices.map(({ device, label, url }) => {
+      const href = getHttpsUrl(url);
+      return <a class="download-secondary" data-device-option={device} {href} rel="sponsored"
+        role={href ? undefined : 'link'} aria-disabled={href ? undefined : 'true'}
+        data-download-click={href && download.trackClick ? 'official-download' : undefined}>{label}</a>;
+    })}
+  </div>
+  <form method="dialog"><button type="submit" class="section-link">关闭</button></form>
+</dialog>
+
+<script>
+  import { detectDownloadDevice } from '../lib/download-device';
+  const dialog = document.querySelector<HTMLDialogElement>('#download-chooser');
+  const status = dialog?.querySelector<HTMLElement>('[data-download-message]');
+  if (dialog && status) {
+    // iPadOS 的桌面模式需要结合旧版平台字段，Safari 可能没有 User-Agent Client Hints。
+    const info: { platform: string; userAgent: string; maxTouchPoints: number; userAgentData?: { platform?: string } } = navigator;
+    const platform = `${info.platform} ${info.userAgentData?.platform ?? ''}`;
+    const device = detectDownloadDevice(info.userAgent, platform, info.maxTouchPoints);
+    const choice = device ? dialog.querySelector<HTMLAnchorElement>(`[data-device-option="${device}"]`) : null;
+    const href = choice?.getAttribute('href');
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-device-download]')) {
+      if (!link.hasAttribute('data-fixed-label')) link.textContent = device === 'h5' ? '领取会员礼包' : device ? '下载电脑版' : '选择下载方式';
+      if (href) {
+        link.setAttribute('href', href);
+        for (const attr of ['role', 'tabindex', 'aria-haspopup']) link.removeAttribute(attr);
+        if (choice?.hasAttribute('data-download-click')) link.dataset.downloadClick = 'official-download';
+      } else {
+        const open = () => {
+          const hasUnavailableOption = dialog.querySelector('[data-device-option][aria-disabled]');
+          status.textContent = device
+            ? '该设备的专属推广链接暂未配置，请稍后再试。'
+            : hasUnavailableOption ? '灰色入口的专属推广链接暂未配置。' : '';
+          status.hidden = !status.textContent;
+          // 已知设备缺链接时只提示，避免引导用户改走另一条归因链接。
+          const options = dialog.querySelector<HTMLElement>('.download-options');
+          if (options) options.hidden = Boolean(device);
+          dialog.showModal();
+        };
+        link.addEventListener('click', open);
+        link.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            open();
+          }
+        });
+      }
+    }
+    for (const note of document.querySelectorAll<HTMLElement>('[data-download-note]')) {
+      if (device) note.hidden = note.dataset.downloadNote !== (device === 'h5' ? 'h5' : 'desktop');
+    }
+  }
+</script>
+
+<style>
+  .download-chooser { margin: auto; width: min(26rem, calc(100% - 2rem)); border: 1px solid var(--line); border-radius: 1rem; padding: 1.35rem; background: #fff; color: var(--color-ink); }
+  .download-chooser::backdrop { background: #152a22aa; }
+  .download-chooser h2 { font-size: 1.22rem; }
+  .download-options:not([hidden]) { display: grid; gap: .6rem; margin-block: 1rem; }
+  .download-options [aria-disabled] { opacity: .6; }
+  .download-chooser form { margin-top: 1rem; }
+</style>

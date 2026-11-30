@@ -1,12 +1,14 @@
 ---
 import DownloadLink from './DownloadLink.astro';
-interface Props { label?: string; secondary?: { href: string; label: string } }
-const { label, secondary } = Astro.props;
+interface Props { label?: string; secondary?: { href: string; label: string }; toDownloadPage?: boolean }
+const { label, secondary, toDownloadPage = false } = Astro.props;
 ---
 <div class="download-actions">
   <div class="download-controls">
-    <DownloadLink {label} />
+    {toDownloadPage ? <a class="download-button" href="/download/">{label ?? '下载千问办公'}</a> : <DownloadLink {label} />}
     {secondary && <a class="download-secondary" href={secondary.href}>{secondary.label}</a>}
   </div>
-  <p class="download-note">通过同一个千问办公 H5 领券页，按页面提示下载安装电脑版。</p>
+  <p class="download-note" data-download-note="desktop">下载安装后，使用手机号登录千问办公，完成一轮有效对话，符合活动条件即可领取会员。</p>
+  {!toDownloadPage && <p class="download-note" data-download-note="h5">手机领取新人礼包后，7 天内在电脑下载千问办公，使用同一账号登录并发起有效对话。</p>}
+  <p class="download-note">具体资格和会员权益以官方活动规则及账号实际显示为准。</p>
 </div>

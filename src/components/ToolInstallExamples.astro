@@ -1,0 +1,57 @@
+---
+import CopyTarget from './CopyTarget.astro';
+import { toolInstallExamples } from '../config/tool-install-examples';
+---
+
+<section class="wrap tool-examples" aria-labelledby="tool-examples-title">
+  <h2 id="tool-examples-title">千问办公还能帮你安装这些实用工具</h2>
+  <p class="tool-intro">不懂编程，也不用研究复杂的安装教程。只需要把下面的 AI 指令发送给千问办公，它就可以帮你在本地电脑上下载、安装和配置对应的工具。</p>
+  <p class="tool-flow">复制 AI 指令 → 发送给千问办公电脑版 → AI 协助下载安装</p>
+  <p>根据项目需要，使用千问办公的本地电脑执行能力，并按提示确认操作权限。请使用项目官方发布包，保持系统安全防护开启。</p>
+  <div class="tool-cards">
+    {toolInstallExamples.map(({ id, title, description, instruction }, index) => (
+      <article class="tool-example-card">
+        <h3><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {title}</h3>
+        <p>{description}</p>
+        <details>
+          <summary>查看安装指令</summary>
+          {instruction ? (
+            <>
+              <pre id={`tool-install-${id}`}>{instruction}</pre>
+              <CopyTarget target={`tool-install-${id}`} label="一键复制 AI 指令" />
+            </>
+          ) : (
+            <>
+              <p>安装来源和指令待确认。</p>
+              <button type="button" disabled>一键复制 AI 指令</button>
+            </>
+          )}
+        </details>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .tool-examples { padding-block: clamp(1.75rem, 4vw, 3rem); color: #252d2a; }
+  .tool-intro { max-width: 52rem; margin-top: .65rem; }
+  .tool-flow { margin-block: .75rem .25rem; color: #116345; font-weight: 700; }
+  .tool-cards { display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: 1.2rem; }
+  .tool-example-card { min-width: 0; padding: 1rem; border: 1px solid #dfe9e3; border-radius: .85rem; background: #fff; }
+  .tool-example-card h3 { display: flex; align-items: baseline; gap: .45rem; }
+  .tool-example-card h3 span { padding: .15rem .38rem; border-radius: .35rem; background: #e7f4ed; color: #116345; font-size: .85rem; }
+  .tool-example-card p { margin-top: .45rem; color: #4d6158; }
+  .tool-example-card details { margin-top: .85rem; }
+  .tool-example-card summary { color: #116345; cursor: pointer; font-weight: 650; padding-block: .25rem; }
+  .tool-example-card pre { max-height: 23rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .9rem; background: #f5f8f4; padding: .6rem; border-radius: .35rem; }
+  .tool-example-card :global(.copy-controls) { margin-top: .5rem; }
+  .tool-example-card :global(.copy-button), .tool-example-card button[disabled] { box-sizing: border-box; min-height: 44px; border: 0; border-radius: .45rem; padding: .25rem .55rem; background: #116345; color: #fff; font: inherit; font-size: .85rem; font-weight: 650; cursor: pointer; }
+  .tool-example-card button[disabled] { margin-top: .45rem; background: #e7f4ed; color: #4d6158; cursor: default; }
+  .tool-example-card :global(.copy-status) { font-size: .8rem; }
+  @media (max-width: 1000px) {
+    .tool-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .tool-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

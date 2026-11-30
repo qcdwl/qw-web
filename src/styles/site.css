@@ -232,7 +232,7 @@ footer { border-top: 1px solid var(--line); background: #f5f8f5; padding-block: 
 
 /* Project walkthrough and policy */
 .project-hero { background: linear-gradient(112deg, #fafaf7 10%, #e7f4ed 100%); }
-.project-hero .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(16rem, .85fr); padding-block: clamp(2.7rem, 5vw, 4.7rem); }
+.project-hero .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(1.75rem, 4.2vw, 3.8rem); padding-block: clamp(2.35rem, 4vw, 4rem); }
 .hero-kicker { margin-bottom: .6rem; color: var(--color-pine); font-size: .9rem; font-weight: 700; }
 .hero-question { margin-top: 1rem; font-weight: 650; }
 .project-hero .hero-description { max-width: 34rem; margin-top: .35rem; }
@@ -240,6 +240,7 @@ footer { border-top: 1px solid var(--line); background: #f5f8f5; padding-block: 
 .hero-tags li { padding: .25rem .6rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--mint); color: var(--color-pine); font-size: .8rem; }
 .project-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.45rem; }
 .hero-reward { border: 1px solid #c7dfd2; border-radius: 1rem; padding: clamp(1.25rem, 4vw, 2.2rem); background: #fff; color: #294439; }
+.hero-reward-label { font-size: .92rem; font-weight: 700; }
 .hero-reward-number { color: #116345; font-size: clamp(3.8rem, 10vw, 6.8rem); line-height: 1.02; font-weight: 750; letter-spacing: -.06em; margin: .3rem 0 .2rem; font-variant-numeric: tabular-nums; }
 .hero-reward-number span { font-size: 1.55rem; letter-spacing: 0; margin-left: .35rem; }
 .hero-reward-tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; margin-top: .95rem; }
@@ -247,7 +248,8 @@ footer { border-top: 1px solid var(--line); background: #f5f8f5; padding-block: 
 .hero-reward-tiers dt { font-size: .77rem; line-height: 1.35; }
 .hero-reward-tiers dd { color: var(--color-pine); font-size: 1.06rem; font-weight: 750; line-height: 1.35; }
 .hero-reward-terms { display: grid; gap: .35rem; margin-top: .8rem; font-size: .88rem; line-height: 1.6; }
-.hero-reward-terms strong { color: var(--color-pine); }
+.hero-reward-commission { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; padding-block: .45rem; border-bottom: 1px solid var(--line); }
+.hero-reward-commission strong { color: var(--color-pine); font-size: 1.18rem; }
 .hero-reward-caption { color: var(--color-muted); font-size: .82rem; }
 .hero-reward-caption a { color: var(--color-pine); text-decoration: underline; }
 .earn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -256,8 +258,7 @@ footer { border-top: 1px solid var(--line); background: #f5f8f5; padding-block: 
 .earn-grid h3 { display: flex; align-items: baseline; gap: .5rem; }
 .earn-grid .feature p + p { margin-top: .55rem; }
 @media (max-width: 740px) { .earn-grid { grid-template-columns: 1fr; } }
-.hero-followup { padding-top: clamp(1.85rem, 4vw, 3rem); }
-.hero-followup + .project-principle { padding-top: clamp(2rem, 4vw, 3.5rem); }
+.tool-examples + .project-principle { padding-top: clamp(2rem, 4vw, 3.5rem); }
 .intro-copy { max-width: 58rem; color: #4d6158; }
 .intro-copy p + p { margin-top: .7rem; }
 .project-flow, .reward-grid, .project-step-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
@@ -310,7 +311,7 @@ footer { border-top: 1px solid var(--line); background: #f5f8f5; padding-block: 
 .prompt-generator :is(input,textarea) { width: 100%; border: 1px solid #a6bfb1; border-radius: .5rem; padding: .55rem .65rem; background: #fff; }
 .prompt-generator textarea { resize: vertical; }
 .prompt-generator :is(input,textarea):focus-visible { outline: 2px solid #116345; outline-offset: 3px; }
-@media (max-width: 460px), (741px <= width <= 900px) {
+@media (max-width: 460px) {
   .hero-reward-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1050px) {

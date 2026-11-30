@@ -3,6 +3,8 @@ export const identity = {
   siteName: '千问办公研究院',
   siteOrigin: 'https://example.com',
   inviteCode: '',
+  windowsUrl: '',
+  macosUrl: '',
   qwenworkH5Url: '',
   teamWechat: 'mechodd',
 };

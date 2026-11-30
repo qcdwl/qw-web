@@ -2,14 +2,15 @@
 import Site from '../layouts/Site.astro';
 import DownloadButtons from '../components/DownloadButtons.astro';
 import ProjectFlow from '../components/ProjectFlow.astro';
+import ProductCapabilityCards from '../components/ProductCapabilityCards.astro';
+import ToolInstallExamples from '../components/ToolInstallExamples.astro';
 import JoinProject from '../components/JoinProject.astro';
 import { getTemplateRepository, templateRepository } from '../config/template';
-import { benefitActivity } from '../config/benefits';
 import { campaign, maximumReward, projectSteps } from '../config/promotion';
 
 const templateReady = Boolean(getTemplateRepository(templateRepository));
 
-const heroTags = ['无需编程基础', '免费项目教程', '免费网站模板', '学习AI建站'];
+const heroTags = ['免费教程', '免费模板', '无需编程'];
 const tierLabels = ['0天', '1天', '2天', '3天及以上'];
 
 const faq = [
@@ -25,9 +26,7 @@ const faq = [
       <div class="hero-copy">
         <p class="hero-kicker">适合普通人的电脑副业项目</p>
         <h1>千问办公拉新</h1>
-        <p class="hero-subtitle">推广奖励 · 最高{maximumReward}元/单</p>
-        <p class="hero-question">想在网上赚点钱，却不知道从哪里开始？</p>
-        <p class="hero-description">有一台电脑就可以学习操作，我会提供完整的项目教程、网站模板和提示词，教你利用AI制作一个和我这个一样的落地页，开展千问办公拉新，争取赚到自己的第一桶金。</p>
+        <p class="hero-description">这个项目是大厂新出的项目，预算充足，有电脑就可以做。我会提供现成的 AI 指令，你只需要把指令发给千问办公，就能生成一个和我类似的推广落地页，然后修改网站名称、任推邦邀请码，填入自己的专属推广链接，就可以开始推广千问办公，获取拉新收益和管道收益。</p>
         <ul class="hero-tags" aria-label="项目特点">
           {heroTags.map((tag) => <li>{tag}</li>)}
         </ul>
@@ -37,38 +36,35 @@ const faq = [
         </div>
       </div>
       <aside class="hero-reward" aria-label="推广奖励">
+        <p class="hero-reward-label">单个新用户最高奖励</p>
         <p class="hero-reward-number">{maximumReward}<span>元/单</span></p>
-        <p>每位达标新用户的最高奖励</p>
         <dl class="hero-reward-tiers" aria-label="按后续有效使用天数划分的收益档位">
           {campaign.tiers.map(({ amount }, index) => (
             <div><dt>{tierLabels[index]}</dt><dd>{amount}元</dd></div>
           ))}
         </dl>
         <div class="hero-reward-terms">
-          <p>新用户通过你的专属 H5 链接下载，完成首次注册并有效使用后，可获基础奖励。首次有效使用后的 {campaign.windowDays} 天内，按累计有效使用天数结算，最高 {maximumReward} 元/单。</p>
-          <p>符合条件的首次付费订单，额外享受<strong>{campaign.firstPaymentRate}%</strong>分佣。</p>
-          <p class="hero-reward-caption">实际收益以任推邦任务规则及平台核验结算为准。<a class="feature-link" href="/promotion/#commission">查看收益政策</a>。</p>
+          <p>新用户通过你的专属邀请链接下载千问办公电脑版。</p>
+          <p class="hero-reward-commission"><span>符合条件的首次付费分佣</span><strong>{campaign.firstPaymentRate}%</strong></p>
+          <div class="hero-reward-caption">
+            <p>实际收益以任推邦任务规则及平台核验结算为准。</p>
+            <a class="feature-link" href="/promotion/#commission">查看详细收益政策</a>
+          </div>
         </div>
       </aside>
     </div>
   </section>
 
-  <div class="wrap hero-followup">
-    <div class="intro-copy">
-      <p>如果你一直想在网上赚点钱，又不知道该做什么项目，可以先从这个项目开始，入门学习不需要你额外投入一分钱。</p>
-      <p>我会把网站模板、操作教程和需要用到的提示词都准备好，你不需要懂编程，也不需要有网络项目经验，跟着教程一步一步操作就行了。</p>
-      <p>除了推广千问办公获取收益，你还能学会如何利用AI搭建网站。以后做其他网络项目，这些方法一样能用得上。</p>
-      <p class="rule-meta">免费入门以免费模板、教程和符合资格的会员及网页托管权益为前提。后续运营成本取决于你选用的服务。</p>
-    </div>
-  </div>
+  <ProductCapabilityCards />
+  <ToolInstallExamples />
 
   <section class="band project-principle" id="principle" aria-labelledby="principle-title">
     <div class="wrap">
       <div class="section-head"><div><h2 id="principle-title">项目原理</h2></div></div>
       <div class="intro-copy">
-        <p>这个项目主要是推广千问办公电脑版。</p>
-        <p>申请推广任务并通过审核后，你会拿到一个属于自己的千问办公软件专属下载链接，别人可以通过这个链接下载安装千问办公。</p>
-        <p>你可以介绍这个拉新项目，也可以从自己用过的功能讲起，比如做 PPT、处理 Excel 或做一个网页。用户下载、首次注册并达到有效使用条件后，你就能获得对应的收益。</p>
+        <p>这个项目是推广千问办公电脑版，让别人通过你的专属下载链接下载软件到电脑，登录使用后，可以领取一个月的会员，白嫖额度，你也会获得10元~50元的拉新奖励，双赢。</p>
+        <p>这只是一单的用户，如果推广得多，每天有几十个下载，几百个下载呢，收益是相当可观的。因为咱们的推广是有沉淀和积累的，不是一次性推广，可能你上个月写了一篇文章，这个月还能为你带来收益。</p>
+        <p>你可以演示千问办公这个软件的功能，比如做 PPT、处理 Excel、制作 Word 简历，或者制作一个网页，同样你也可以介绍这个拉新项目本身。</p>
       </div>
       <ProjectFlow label="千问办公拉新流程" steps={['获取专属链接', '推广千问办公', '用户下载安装并有效使用', '获得推广收益']} />
     </div>
@@ -88,9 +84,8 @@ const faq = [
         <h2 id="membership-title">免费领取一个月会员</h2>
         <p>符合活动条件的新用户下载安装千问办公电脑版，登录后与千问办公完成一轮有效对话，按客户端提示操作并通过官方校验后，可领取 30 天个人基础版会员。</p>
         <p>领到会员后，可以先利用会员提供的额度制作自己的推广网站。</p>
-        <p class="rule-meta">资格、发放及首购优惠影响以官方活动说明和账号校验为准。<a href={benefitActivity.sourceUrl}>查看官方活动条件</a></p>
       </div>
-      <DownloadButtons label="下载千问办公电脑版" secondary={{href:'/benefits/',label:'查看领取步骤'}} />
+      <DownloadButtons toDownloadPage label="前往下载页" secondary={{href:'/benefits/',label:'查看领取步骤'}} />
     </div>
   </section>
 
@@ -98,9 +93,9 @@ const faq = [
     <div class="wrap">
       <div class="section-head"><div><h2 id="website-title">为什么要做一个网站</h2></div></div>
       <div class="intro-copy">
-        <p>大家现在看到的这个网站，就是我用来推广千问办公的，你也可以做一个和我一样的网站。用免费模板和账号已有额度，制作这样的网站可以做到 0 成本。</p>
-        <p>很多网络项目其实都是这个思路，先做好一个落地页，再去其他平台做推广，把感兴趣的用户引导到自己的网站，完成转化。关键是咱们这个模板还是免费的。</p>
-        {templateReady && <p>我把本站做成了免费模板，也给大家准备好了提示词。你只需要填写自己的网站名称和邀请码，就可以生成整个网站的提示词。专属下载链接可在审核通过后再添加。把完整的提示词发给千问办公，它就会按模板帮你做出一个和本站类似的网站。</p>}
+        <p>大家现在看到的这个网站，就是我用来推广千问办公的，你也可以做一个和我一样的网站。不需要你懂技术，把 AI 指令发给千问办公，它就会帮你制作网站，具体步骤下面会讲。利用千问办公免费送的会员，制作这样的网站可以做到 0 成本。</p>
+        <p>很多网络项目其实都是这个思路，先做好一个落地页，再去其他平台做推广，把感兴趣的用户引导到自己的网站，完成转化。</p>
+        {templateReady && <p>我把本站做成了标准模板。你只需要填写自己的网站名称和任推邦邀请码，就可以生成整个网站的提示词。专属下载链接可在审核通过后再添加。把完整的提示词发给千问办公，它就会按模板帮你做出一个和本站类似的网站。</p>}
         <p>哪里不满意就改哪里，比如想改网站名称，直接告诉千问办公「帮我把网站名称改成XXX」即可。</p>
         <p>网站做好之后，还可以利用千问办公自带的网页发布功能，把网站发布到网上，不需要自己购买服务器和域名，具体以账号权益为准。</p>
       </div>

@@ -6,15 +6,20 @@ const repository = getTemplateRepository(templateRepository);
 ---
 <div id="template-generator" class="prompt-generator" data-project-generator data-repository={repository ?? ''}>
   {!repository && <p class="guide-callout" id="template-access">现在无法生成建站指令。可先准备好自己的邀请码。</p>}
-  <p class="rule-meta">使用任推邦审核通过的「移动端H5承接页链接」。<a href="#apply-task">查看申请步骤</a></p>
-  <p class="rule-meta">推广链接申请需要一定审核时间。可以先把网站做好，拿到专属链接后再添加。</p>
+  <p class="rule-meta">在任推邦的千问办公任务中，需要分别申请 Windows 安装包链接、macOS 安装包链接和移动端 H5 承接页链接，共提交三次申请。<a href="#apply-task">查看申请步骤</a></p>
+  <p class="rule-meta">一般在下一个工作日审核通过，具体以任推邦审核结果为准。</p>
+  <p class="rule-meta">不用等链接审核，可以先制作网站。拿到专属链接后再补充即可。</p>
   <fieldset class="generator-fields" disabled={!repository}>
     <legend class="sr-only">制作你的推广网站</legend>
     <label for="project-name">网站名称（必填）</label>
     <input id="project-name" data-input="name" required maxlength="80" autocomplete="off" placeholder="例如：我的办公推广站" />
     <label for="project-invite">自己的任推邦邀请码（必填）</label>
     <input id="project-invite" data-input="invite" required inputmode="numeric" autocomplete="off" placeholder="填你自己的邀请码" />
-    <label for="project-h5">千问办公专属下载链接（H5领券链接，选填）</label>
+    <label for="project-windows">Windows 专属下载链接（选填）</label>
+    <input id="project-windows" data-input="windows" type="url" autocomplete="off" placeholder="暂未审核通过，可以先不填。" />
+    <label for="project-macos">macOS 专属下载链接（选填）</label>
+    <input id="project-macos" data-input="macos" type="url" autocomplete="off" placeholder="暂未审核通过，可以先不填。" />
+    <label for="project-h5">移动端 H5 承接页链接（选填）</label>
     <input id="project-h5" data-input="h5" type="url" autocomplete="off" placeholder="暂未审核通过，可以先不填。" />
   </fieldset>
   {repository && <>
@@ -43,7 +48,7 @@ const repository = getTemplateRepository(templateRepository);
     const status = generator.querySelector<HTMLElement>('[data-generator-status]');
     const copyStatus = generator.querySelector('.copy-status');
     const readInput = (name: string) => generator.querySelector<HTMLInputElement>(`[data-input="${name}"]`)?.value.trim() ?? '';
-    const readForm = () => ({ name: readInput('name'), invite: readInput('invite'), h5: readInput('h5') });
+    const readForm = () => ({ name: readInput('name'), invite: readInput('invite'), windows: readInput('windows'), macos: readInput('macos'), h5: readInput('h5') });
 
     if (output && result && copyButton && generateButton && status) {
       const initialStatus = status.textContent;

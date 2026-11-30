@@ -1,14 +1,7 @@
 ---
 import { download } from '../config/downloads';
-import { getHttpsUrl } from '../lib/https-url';
-interface Props { label?: string; class?: string }
-const { label = download.buttonText, class: className = 'download-button' } = Astro.props;
-const href = getHttpsUrl(download.qwenworkH5Url);
+interface Props { label?: string; class?: string; fixedLabel?: boolean }
+const { label = download.buttonText, class: className = 'download-button', fixedLabel = false } = Astro.props;
 ---
-<a class={className} {href} rel="sponsored"
-  role={!href ? 'link' : undefined}
-  aria-disabled={!href ? 'true' : undefined}
-  title={!href ? '专属 H5 下载链接待提供' : undefined}
-  data-download-click={href && download.trackClick ? 'official-download' : undefined}>
-  {label}
-</a>
+<a class={className} data-device-download data-fixed-label={fixedLabel ? '' : undefined}
+  role="button" tabindex="0" aria-haspopup="dialog" rel="sponsored">{label}</a>

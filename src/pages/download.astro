@@ -1,20 +1,154 @@
 ---
-import Site from '../layouts/Site.astro';
-import DownloadButtons from '../components/DownloadButtons.astro';
-const title = '下载安装';
-const path = '/download/';
+import '../styles/download-page.css';
+import Icons from '../components/Icons.astro';
+import ProductCapabilityCards from '../components/ProductCapabilityCards.astro';
+import ToolInstallExamples from '../components/ToolInstallExamples.astro';
+import { download } from '../config/downloads';
+import { site } from '../config/site';
+import { getHttpsUrl } from '../lib/https-url';
+
+const brand = '千问办公使用指南';
+const title = '千问办公电脑版下载_安装教程、功能介绍与会员领取';
+const description = '千问办公电脑版下载与安装教程，提供Windows、Mac客户端下载入口，介绍AI建站、PPT制作、文档处理、小工具开发等功能，以及新用户会员领取和免费额度使用方法。';
+const keywords = '千问办公电脑版下载、千问办公下载、千问办公安装教程、千问办公Windows版、千问办公Mac版、千问办公会员领取、千问办公免费额度、千问办公使用教程';
+const canonical = new URL('/download/', Astro.site).href;
+const preview = '/images/qwenwork/desktop.webp';
+const benefitsUrl = getHttpsUrl(download.qwenworkH5Url);
+const macUrl = getHttpsUrl(download.macosUrl);
+const installers = [
+  { label: 'Windows 下载', icon: 'windows', href: getHttpsUrl(download.windowsUrl) },
+  { label: 'Mac 下载', icon: 'mac', href: macUrl },
+];
+const steps = ['下载客户端', '安装软件', '登录账号', '开始使用'];
+const faq = [
+  { question: '千问办公有免费额度吗？', answer: '新用户可以根据当前活动领取相应会员或额度，部分功能也可以免费体验，具体以活动页面和客户端显示为准。' },
+  { question: '必须先领取会员才能下载吗？', answer: '不需要。可以先下载客户端、登录并完成一次对话，再按照活动指引领取；也可以先通过活动页面领取，再下载客户端登录使用。' },
+  { question: 'Windows 和 Mac 都支持吗？', answer: '都支持。配置下载链接后，请选择与系统和芯片相匹配的版本。' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+};
 ---
-<Site title="千问办公电脑版下载与安装" {path} description="了解千问办公电脑版 H5 领券与下载入口，了解 Windows 和 macOS 的安装准备、系统架构及首次登录流程。" crumbs={[{ label: title, href: path }]}>
-  <div class="wrap story listing">
-    <header class="page-intro"><h1>千问办公电脑版下载</h1><p>电脑和手机都可打开同一个 H5 领券页，下载和安装请按页面提示操作。</p></header>
-    <div class="download-panel"><DownloadButtons /></div>
-    <div class="prose">
-      <h2>确认系统与设备</h2>
-      <p>Windows 可在「设置 → 系统 → 关于」查看系统类型。Mac 可在苹果菜单的「关于本机」查看 macOS 版本和芯片类型。</p>
-      <h2>核对安装包与登录方式</h2>
-      <p>运行安装包前，核对来源与发布者。公司设备可能需要管理员授权。首次登录通常在浏览器中完成认证后返回客户端。</p>
-      <p><a href="/tutorials/install-checklist/">查看 Windows 和 Mac 完整安装指南</a></p>
-      <p><a href="/benefits/">查看首次激活桌面端的新人福利</a></p>
-    </div>
-  </div>
-</Site>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(preview, Astro.site).href} />
+    <meta property="og:image:alt" content="千问办公桌面端工作台" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} />
+  </head>
+  <body class="client-page">
+    <Icons />
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="client-header">
+      <div class="wrap client-header-inner">
+        <a href="#client-download" class="brand"><img src={site.mark} alt="" width="34" height="34" />{brand}</a>
+        <nav aria-label="页面导航">
+          <a href="#features">功能介绍</a>
+          <a href="#install">使用教程</a>
+          <a href="#benefits">会员福利</a>
+          <a href="#client-download" class="header-cta">立即下载</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="client-hero" id="client-download" aria-labelledby="client-title">
+        <div class="wrap client-hero-inner">
+          <div>
+            <h1 id="client-title">千问办公电脑版下载</h1>
+            <p class="client-subtitle">让 AI 帮你完成更多工作</p>
+            <ul class="client-tags">
+              <li>新用户会员福利</li><li>免费额度</li><li>多项功能免费体验</li>
+            </ul>
+            <div class="client-buttons">
+              {installers.map(({ label, icon, href }) => (
+                <a class="download-button" {href} rel={href ? 'sponsored' : undefined}
+                  role={href ? undefined : 'link'} aria-disabled={href ? undefined : 'true'}>
+                  <svg aria-hidden="true" fill="none"><use href={`#icon-${icon}`} /></svg>{label}
+                </a>
+              ))}
+            </div>
+            {installers.some(({ href }) => !href) && <p class="client-note">未配置的下载入口暂不可用。</p>}
+            <p class="client-note">新用户下载登录后，完成一次有效对话，可按活动指引领取符合资格的会员权益。</p>
+          </div>
+          <img class="client-screenshot" src={preview} width="2568" height="1698" alt="千问办公桌面客户端工作台，显示任务输入框和使用示例" decoding="async" />
+        </div>
+      </section>
+
+      <section class="wrap client-section" id="benefits" aria-labelledby="client-benefits-title">
+        <h2 id="client-benefits-title">新用户可领取会员 / 免费额度</h2>
+        <p class="client-section-intro">多项功能可以免费体验。先下载使用或先领取权益，两种方式都可以。</p>
+        <div class="client-pair">
+          <article class="client-card">
+            <h3>方式一：直接下载使用</h3>
+            <ol>
+              <li>下载 Windows 或 Mac 客户端。</li><li>登录新用户账号。</li><li>完成一次有效对话。</li><li>按活动指引领取会员或免费额度。</li>
+            </ol>
+          </article>
+          <article class="client-card">
+            <h3>方式二：先领取再下载</h3>
+            <ol>
+              <li>点击「先领取新用户权益」。</li><li>进入活动页面。</li><li>按活动要求完成领取。</li><li>下载客户端，用领取权益的同一账号登录使用。</li>
+            </ol>
+            <a class="client-benefit-link" href={benefitsUrl} rel={benefitsUrl ? 'sponsored' : undefined} role={benefitsUrl ? undefined : 'link'} aria-disabled={benefitsUrl ? undefined : 'true'}>先领取新用户权益</a>
+          </article>
+        </div>
+        <p class="client-note">具体资格、额度和领取结果以活动页面及客户端显示为准。</p>
+      </section>
+
+      <ProductCapabilityCards />
+      <ToolInstallExamples />
+
+      <section class="wrap client-section" id="install" aria-labelledby="client-install-title">
+        <h2 id="client-install-title">下载安装，简单几步即可使用</h2>
+        <ol class="client-steps">
+          {steps.map((step, index) => <li><span aria-hidden="true">{index + 1}</span>{step}</li>)}
+        </ol>
+        <div class="client-pair">
+          <article class="client-card"><h3>Windows</h3><p>双击下载的 .exe 文件，按安装向导操作。安装完成后，从开始菜单打开千问办公并按提示登录。</p></article>
+          <article class="client-card"><h3>Mac</h3><p>在「关于本机」确认使用 Apple 芯片还是 Intel 处理器。打开对应的 .dmg 文件，把千问办公拖到「应用程序」，再打开并登录。</p></article>
+        </div>
+      </section>
+
+      <section class="client-band" aria-labelledby="client-faq-title">
+        <div class="wrap client-section">
+          <h2 id="client-faq-title">常见问题</h2>
+          <div class="client-faq">
+            {faq.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="client-footer">
+      <div class="wrap client-footer-inner">
+        <div>
+          <h2>千问办公电脑版下载</h2>
+          <p>Windows / Mac 客户端</p>
+          <p>新用户会员福利与免费额度</p>
+        </div>
+        <div>
+          <div class="client-buttons">
+            {installers.map(({ label, href }) => (
+              <a class="download-button" {href} rel={href ? 'sponsored' : undefined} role={href ? undefined : 'link'}
+                aria-disabled={href ? undefined : 'true'}>{label}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

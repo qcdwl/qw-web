@@ -2,7 +2,7 @@
 import '../styles/site.css';
 import Icons from '../components/Icons.astro';
 import { analyticsId } from '../config/analytics';
-import DownloadLink from '../components/DownloadLink.astro';
+import DownloadChooser from '../components/DownloadChooser.astro';
 import { site } from '../config/site';
 
 interface Props {
@@ -80,7 +80,7 @@ const structuredData = [
             return <a href={href} class:list={{ active }} aria-current={path === href ? 'page' : undefined}>{label}</a>;
           })}
         </nav>
-        <DownloadLink class="header-cta" label="电脑版下载" />
+        <a class="header-cta" href="/download/">下载千问办公</a>
       </div>
     </header>
     <main id="main">
@@ -93,6 +93,7 @@ const structuredData = [
         <nav aria-label="页脚导航"><a href="/download/">下载安装</a><a href="/scenarios/">应用场景</a><a href="/prompts/">提示词库</a><a href="/about/#disclosure">推广披露</a><a href="/about/#privacy">隐私说明</a></nav>
       </div>
     </footer>
+    {path !== '/' && <DownloadChooser />}
     <script>
       type AnalyticsWindow = Window & { _hmt?: string[][] };
       function trackDownload(event: Event) {

@@ -1,0 +1,39 @@
+---
+const features = [
+  { title: 'PPT制作', text: '一键制作PPT，智能查找PPT模板，轻松搞定工作汇报、教学课件和演示文稿。', icon: '#icon-slides' },
+  { title: '文档处理', text: '撰写Word文档、制作简历、分析Excel表格、总结PDF资料，让日常办公更高效。', icon: '#icon-file' },
+  { title: 'AI网站搭建', text: '不懂代码也能做网站，通过AI对话搭建个人网站、企业官网和推广落地页。', icon: '#icon-grid' },
+  { title: '小工具开发', text: '有想法就能动手做，让AI帮你开发文件转换、批量处理、自动化办公等实用工具。', icon: '#icon-spark' },
+];
+---
+
+<section class="product-capabilities" id="features" aria-labelledby="product-capabilities-title">
+  <div class="wrap capability-inner">
+    <h2 id="product-capabilities-title">千问办公可以做什么？</h2>
+    <div class="capability-cards">
+      {features.map(({ title, text, icon }) => (
+        <article>
+          <h3><svg aria-hidden="true" fill="none"><use href={icon} /></svg><span>{title}</span></h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-capabilities { background: #f5f8f4; }
+  .capability-inner { padding-block: clamp(2.2rem, 5vw, 3.8rem); }
+  .product-capabilities h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.28; }
+  .capability-cards { display: grid; gap: .85rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1.25rem; }
+  .capability-cards article { padding: 1rem 1.15rem; border: 1px solid #dfe9e3; border-radius: .85rem; background: white; }
+  .capability-cards h3 { display: flex; align-items: center; gap: .5rem; font-size: 1.125rem; line-height: 1.28; }
+  .capability-cards p { margin-top: .45rem; color: #4d6158; }
+  .capability-cards svg { width: 1.25rem; height: 1.25rem; flex: none; color: #116345; }
+  @media (max-width: 720px) {
+    .capability-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  }
+  @media (max-width: 360px) {
+    .capability-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

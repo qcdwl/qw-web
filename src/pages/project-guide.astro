@@ -6,24 +6,19 @@ import GuideScreenshot from '../components/GuideScreenshot.astro';
 import ProjectPromptForm from '../components/ProjectPromptForm.astro';
 import CopyTarget from '../components/CopyTarget.astro';
 import PromptBox from '../components/PromptBox.astro';
+import { updateDownloadLinksPrompt } from '../lib/project-prompt';
 import { enrollment, projectSteps } from '../config/promotion';
 import { tutorialImages } from '../config/tutorial';
 
 const path = '/project-guide/';
 const title = '千问办公拉新项目教程';
 const edits = [
-  { id: 'edit-name', title: '修改网站名称', text: '请在 site.config.js 将 siteName 改成 XXX，沿用原页面布局。' },
+  { id: 'edit-name', title: '修改网站名称', text: '帮我把网站名称改成XXX。' },
   { id: 'edit-color', title: '修改网站颜色', text: '帮我把网站整体颜色改成蓝色。' },
   { id: 'edit-layout', title: '修改网站排版', text: '帮我重新优化一下网站的排版，让网站更加简洁、美观。' },
   { id: 'edit-content', title: '修改网站内容', text: '帮我修改网站中的这部分内容，其他地方保持不变。' },
   { id: 'edit-mobile', title: '优化手机端', text: '帮我检查网站在手机端的显示效果，优化字体、按钮和页面布局。' },
 ];
-const h5Prompt = [
-  '我的千问办公专属下载链接已经申请下来了，请帮我修改之前制作的网站。',
-  '千问办公专属下载链接（H5领券链接）：\n【填写自己的任推邦推广链接】',
-  '请将这条链接填入 qwenworkH5Url。所有千问办公下载、电脑版下载及会员领取入口统一使用这条链接。电脑端和手机端使用同一地址，完整保留原始归因参数。',
-  '其他页面内容、字体、配色、布局和功能保持不变。修改完成后检查所有入口，确认没有遗留原作者的推广链接，再让我预览网站。',
-].join('\n\n');
 const publishPrompt = '请检查我的网站，确保所有页面、按钮、邀请码和推广链接准确无误。正式开展推广前，确保对应下载按钮已经配置本人通过审核的专属推广链接，并符合任推邦的渠道报备要求。在当前账号支持且平台允许的情况下，使用 QwenWork Pages 将网站发布到公网，使用免费默认域名，发布完成后将网站访问地址发给我。';
 ---
 <Site {title} {path} description="适合新手的千问办公拉新九步教程。从注册任推邦、申请任务、领取官方会员，到制作网站、发布推广内容和回填作品链接。" crumbs={[{label:'项目教程',href:path}]}>
@@ -53,9 +48,9 @@ const publishPrompt = '请检查我的网站，确保所有页面、按钮、邀
       <ol class="guide-list">
         <li>在任推邦的任务里找「千问办公」。打开任务详情，先核对任务时间、有效使用条件和允许的推广方式。</li>
         <li>按任务页提示添加自己的媒体账号，例如抖音、快手或 B 站。</li>
-        <li>进入推广链接申请页面，选择「移动端H5承接页链接」，确认后提交一次申请并等待审核。</li>
+        <li>进入推广链接申请页面，分别申请 Windows 安装包、macOS 安装包和移动端 H5 承接页，共提交三次。一般在下一个工作日审核通过，具体以任推邦审核结果为准。</li>
       </ol>
-      <GuideScreenshot src={tutorialImages.apply} caption="在推广链接类型中，选择「移动端H5承接页链接」。" />
+      <GuideScreenshot src={tutorialImages.apply} caption="任推邦的推广链接类型选择界面。移动端申请时选择「移动端H5承接页链接」。" />
       <p>找不到任务，或页面显示暂停报名时，以小程序当前页面为准，等确认后再继续。</p>
       <a class="section-link stage-next" href="#claim">下一步：下载软件并领取会员</a>
     </section>
@@ -63,7 +58,7 @@ const publishPrompt = '请检查我的网站，确保所有页面、按钮、邀
     <section class="guide-section tutorial-stage" id="claim" aria-labelledby="claim-title">
       <h2 id="claim-title"><span class="stage-label">第三步</span>下载千问办公并领取会员</h2>
       <ol class="guide-list">
-        <li>打开千问办公 H5 领券页，按页面提示在电脑上下载安装对应版本。需要帮助时可看<a href="/tutorials/install-checklist/">电脑安装教程</a>。</li>
+        <li>通过下方按钮打开本设备对应的下载或领券入口，按提示操作。需要帮助时可看<a href="/tutorials/install-checklist/">电脑安装教程</a>。</li>
         <li>打开桌面端并登录你的千问办公账号，完成一轮有效对话，再按客户端活动提示操作。符合条件并通过官方校验后可领取 30 天个人基础版会员。</li>
         <li>打开左下角设置里的「订阅和用量」，查看权益有没有到账。赠送会员、积分以及首购优惠影响，请先看<a href="/benefits/">领取条件和到账步骤</a>。</li>
       </ol>
@@ -75,9 +70,9 @@ const publishPrompt = '请检查我的网站，确保所有页面、按钮、邀
     <section class="guide-section tutorial-stage" id="make" aria-labelledby="make-title">
       <div class="stage-heading">
         <h2 id="make-title"><span class="stage-label">第四步</span>让千问办公帮你做网站</h2>
-        <DownloadLink label="下载电脑版千问办公" />
+        <DownloadLink />
       </div>
-      <p>填入站名和你在自己任推邦账号里看到的邀请码。H5 链接还在审核时可以留空，先制作网站。点击「生成提示词」后，复制到千问办公电脑版的新任务里发送，请它按模板制作你的网页。领到赠送会员后，可以先用会员免费额度做网页、看预览，确认后再发布推广。额度以账号显示为准。</p>
+      <p>填入站名和你在自己任推邦账号里看到的邀请码。推广链接还在审核时可以留空，先制作网站。点击「生成提示词」后，复制到千问办公电脑版的新任务里发送，请它按模板制作你的网页。领到赠送会员后，可以先用会员免费额度做网页、看预览，确认后再发布推广。额度以账号显示为准。</p>
       <ProjectPromptForm />
       <a class="section-link stage-next" href="#edit">下一步：预览和修改网站</a>
     </section>
@@ -88,21 +83,21 @@ const publishPrompt = '请检查我的网站，确保所有页面、按钮、邀
       <div class="guide-pair edit-prompts">
         {edits.map((entry) => <PromptBox {...entry} scenario="" />)}
       </div>
-      <a class="section-link stage-next" href="#add-h5">下一步：添加专属 H5 链接</a>
+      <a class="section-link stage-next" href="#add-h5">下一步：添加专属推广链接</a>
     </section>
 
     <section class="guide-section tutorial-stage" id="add-h5" aria-labelledby="add-h5-title">
       <span id="get-links" aria-hidden="true"></span>
       <h2 id="add-h5-title"><span class="stage-label">第六步</span>添加专属 H5 链接</h2>
-      <p>审核通过后，从任推邦任务页复制完整的「移动端H5承接页链接」。用下面的指令请千问办公更新配置，全站下载和会员领取入口会统一使用这条地址。</p>
-      <PromptBox id="edit-promotion-links" title="添加自己的推广链接" scenario="" text={h5Prompt} />
-      <GuideScreenshot src={tutorialImages.links} caption="审核通过后的 H5 专属下载链接入口" />
+      <p>审核通过后，从任推邦任务页复制完整的推广链接。可一次只补一条，也可以把三条一起发给千问办公。</p>
+      <PromptBox id="edit-promotion-links" title="添加自己的推广链接" scenario="" text={updateDownloadLinksPrompt} />
+      <GuideScreenshot src={tutorialImages.links} caption="审核通过后的专属推广链接入口" />
       <a class="section-link stage-next" href="#publish">下一步：发布网站</a>
     </section>
 
     <section class="guide-section tutorial-stage publish-stage" id="publish" aria-labelledby="publish-title">
       <h2 id="publish-title"><span class="stage-label">第七步</span>发布网站</h2>
-      <p>QwenWork Pages 可以把网页发布到网上。能否公开发布、默认域名和额度，以当前账号与平台规则为准。先预览，核对站名、邀请码、已配置的 H5 链接及活动条件。</p>
+      <p>QwenWork Pages 可以把网页发布到网上。能否公开发布、默认域名和额度，以当前账号与平台规则为准。先预览，核对站名、邀请码、已配置的设备推广链接及活动条件。</p>
       <PromptBox id="publish-instruction" title="发布网站指令" scenario="" text={publishPrompt} copyLabel="复制发布指令" />
       <p>把发布指令发给千问办公。发布完成后，用它返回的网址在电脑和手机上分别打开，检查网页和下载按钮。以后更新内容时，先预览改动，再发布新版本。</p>
       <p class="rule-meta"><a href="https://docs.qwenwork.cn/getting-started/basic-workflow">千问办公官方网页发布说明</a></p>
